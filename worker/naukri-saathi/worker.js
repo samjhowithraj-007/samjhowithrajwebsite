@@ -12,7 +12,7 @@
 //   PER_IP_PER_DAY (default 5), GLOBAL_PER_DAY (default 300)
 //   DODO_ON ("1" = tailored resume needs a paid key), DODO_BASE (default https://live.dodopayments.com; test: https://test.dodopayments.com), KEY_USES (builds for a product not in DODO_BUILDS, default 3), DODO_BUILDS (JSON builds per Dodo product id), GUMROAD_BUILDS (JSON builds per Gumroad product id, optional)
 const MODEL = "claude-haiku-5-5";
-const ALLOWED = ["https://www.techsamjhoraj.com", "https://techsamjhoraj.com"];
+const ALLOWED = ["https://www.techsamjhoraj.com", "https://techsamjhoraj.com", "https://www.paisasamjhoraj.com", "https://paisasamjhoraj.com"];
 const MAX_CHARS = 6000;
 const FAMILIES = ["it","data","sales","fin","cs","health","teach","trade","host","log","design","admin"];
 
@@ -121,7 +121,8 @@ async function gate(env, body, ip, origin) {
 // GUMROAD_BUILDS = JSON {"<gumroad product id>":5} turns old Gumroad keys into builds. Empty = Gumroad keys are not accepted.
 function buildsFor(env, pid) {
   let m = {}; try { m = JSON.parse(env.DODO_BUILDS || "{}"); } catch {}
-  const n = pid && Number.isInteger(m[pid]) ? m[pid] : parseInt(env.KEY_USES || "3", 10);
+  // a known product gets its listed builds; a product that is not listed gets 0 (books carry no resume builds); no product id (old keys) keeps the default
+  const n = pid && Number.isInteger(m[pid]) ? m[pid] : (pid && Object.keys(m).length ? 0 : parseInt(env.KEY_USES || "3", 10));
   return Math.max(0, Math.min(n, 50));
 }
 async function checkKey(env, key) {
@@ -178,18 +179,32 @@ async function multiState(env, raw) {
   if (!any) return { ok: false, why: err ? "err" : "bad" };
   return first ? { ...first, left, total } : { ok: false, why: "used", left: 0, total };
 }
-// Cart ids -> Dodo product ids (env CART_MAP JSON overrides, for Test Mode). Prices always come from Dodo, never from the browser.
-const CART = { "resume-pack": "pdt_0Nsfhn6O668Dyh0u4DfzT", "book": "pdt_0NsfqBgckSldyix31WYqk", "bundle": "pdt_0Nsfq752nERacUSGTvobA" };
+// ===== CART: each channel owns its own block. Prices always come from Dodo, never from the browser. =====
+// To add a product: put "cart-id": "pdt_..." (the LIVE Dodo product id) in YOUR channel's block, and if it is a bundle, say which single items it replaces in YOUR bundles table.
+// A product that should also give resume builds must be listed in the DODO_BUILDS env var (owner: Dodo Manager); products not listed there give 0 builds.
+// Never add a CART_MAP env var: it would replace this whole map.
+// TECH SAMJHO RAJ (owner: Dodo Manager, with the Website session): Naukri Saathi resume pack, AI Job Search book and bundle, Build with AI books.
+const CART_TECH = { "resume-pack": "pdt_0Nsfhn6O668Dyh0u4DfzT", "book": "pdt_0NsfqBgckSldyix31WYqk", "bundle": "pdt_0Nsfq752nERacUSGTvobA",
+  "bwa-vol1": "pdt_0Nt10SrekIJg2LPlMDza0", "bwa-vol2": "pdt_0Nt10ko6xmpcXIPuIYDhp", "bwa-set": "pdt_0Nt117y1tBMUB8AQmIuoX" };
+const BUNDLES_TECH = { "bundle": ["book"], "bwa-set": ["bwa-vol1", "bwa-vol2"] };   // bundle id: singles it already contains
+// PAISA SAMJHO RAJ (owner: Money PM, with the Paisa website session): Money Book 1 and its bundle.
+const CART_PAISA = { "paisa-book-1-en": "pdt_0NsjpuTI6IjTfSIH4gfLA", "paisa-book-1-hi": "pdt_0Nsjpyd7tpJQMomAyJ8ZH", "money-bundle": "pdt_0Nt12SGwXFZohrPvb6tzH" };
+const BUNDLES_PAISA = { "money-bundle": ["paisa-book-1-en", "paisa-book-1-hi"] };
+// DIMAAG DADA (owner: Dada PM / Dimaag Dada website session): no products yet. Add the reasoning puzzle books here when they move to Dodo.
+const CART_DADA = {};
+const BUNDLES_DADA = {};
+const CART = { ...CART_TECH, ...CART_PAISA, ...CART_DADA };
+const BUNDLES = { ...BUNDLES_TECH, ...BUNDLES_PAISA, ...BUNDLES_DADA };
 async function checkout(env, body, ip, origin) {
   if (!env.DODO_API_KEY) return json({ error: "checkout off" }, 503, origin);
   const day = new Date().toISOString().slice(0, 10);
   if (!(await bump(env, "o:" + day + ":" + ip, 20, 90000))) return json({ error: "limit" }, 429, origin);
   let map = CART; try { map = JSON.parse(env.CART_MAP || "null") || CART; } catch {}
   let ids = [...new Set((Array.isArray(body.items) ? body.items : []).slice(0, 8).map(x => { x = String(x); return x === "book-en" ? "book" : x; }))].filter(x => map[x]);
-  if (ids.includes("bundle")) ids = ids.filter(x => x !== "book");
+  for (const [bid, singles] of Object.entries(BUNDLES)) if (ids.includes(bid)) ids = ids.filter(x => !singles.includes(x));   // a bundle replaces the single items it contains
   if (!ids.length) return json({ error: "empty cart" }, 400, origin);
   const email = String(body.email || "").trim(), ret = String(body.return_url || "");
-  const payload = { product_cart: ids.map(x => ({ product_id: map[x], quantity: 1 })), return_url: ret.startsWith("https://www.techsamjhoraj.com/") ? ret.slice(0, 300) : "https://www.techsamjhoraj.com/naukri-saathi/" };
+  const payload = { product_cart: ids.map(x => ({ product_id: map[x], quantity: 1 })), return_url: (ret.startsWith("https://www.techsamjhoraj.com/") || ret.startsWith("https://www.paisasamjhoraj.com/")) ? ret.slice(0, 300) : "https://www.techsamjhoraj.com/naukri-saathi/" };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length < 120) payload.customer = { email };
   let r; try { r = await fetch((env.DODO_BASE || "https://live.dodopayments.com") + "/checkouts", { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + env.DODO_API_KEY }, body: JSON.stringify(payload) }); } catch { return json({ error: "upstream" }, 502, origin); }
   const d = await r.json().catch(() => ({}));
