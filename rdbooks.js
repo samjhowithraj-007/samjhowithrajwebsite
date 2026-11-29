@@ -109,13 +109,13 @@ function shop(x){
   <section id="bk-lib" aria-labelledby="bk-l"><div class="bk-libhead"><div><div class="bk-eyebrow">Our books</div><h2 id="bk-l">Every book, one shelf.</h2></div>
     <div class="bk-tabs" role="tablist" aria-label="What do you want to do?">${[["all","All books"],["tech","Learn coding"],["jobs","Get a job"],["kids","Kids"]].map((t, i) => `<button class="bk-tab" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}"><svg class="tab3d" viewBox="0 0 56 56" width="24" height="24" aria-hidden="true"><use href="#i3-${{ all:"all", tech:"code", jobs:"job", kids:"kids" }[t[0]]}"/></svg>${t[1]}</button>`).join("")}</div></div>
     <div class="bk-grid" id="bk-grid">${cards(B, A)}</div>
-    <p class="bk-note" style="margin-top:12px">Prices are in rupees. AI Job Search prices show ₹ + tax (10% is added at checkout). Python with Chai is sold through Gumroad, which shows the final amount at checkout. AI Job Search helps you prepare and does not promise a job. Money books are on <a href="https://www.paisasamjhoraj.com/#books">our Paisa site</a>, and exam books are on <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
+    <p class="bk-note" style="margin-top:12px">Prices are in rupees. AI Job Search prices show ₹ + tax (GST is added at checkout). Python with Chai is sold through Gumroad, which shows the final amount at checkout. AI Job Search helps you prepare and does not promise a job. Money books are on <a href="https://www.paisasamjhoraj.com/#books">our Paisa site</a>, and exam books are on <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
   <section class="cmb" aria-labelledby="bk-b"><div class="cmb-head"><div><div class="bk-eyebrow">Combo deals</div><h2 id="bk-b">Books that work together</h2></div><a class="bk-link" href="#bk-lib" data-bk-go="bk-lib">See all books &rarr;</a></div>
     <div class="cmb-grid">${combos(x)}</div>
     <p class="bk-note">Set prices are decided by Raj. Where a price is not shown yet, the set is not on sale. The "bought separately" total is just the sum of the single prices.</p></section>
   <section aria-labelledby="bk-i"><h2 id="bk-i">Real pages from our books</h2><p class="bk-lead" style="margin:6px 0 14px">Real pages from our own free previews. Swipe to see more.</p>
     <div class="bk-pages" role="list">
-      <figure role="listitem"><img src="${MEDIA}aijob-en-p2.webp" alt="AI Job Search, English edition, sample page" width="640" height="495" loading="lazy"><figcaption>AI Job Search · English · sample page</figcaption></figure>
+      <figure role="listitem"><img class="tall" src="${MEDIA}aijob-a4-p2.webp?v=1" alt="AI Job Search, English edition, sample page" width="700" height="990" loading="lazy"><figcaption>AI Job Search · English · sample page</figcaption></figure>
       <figure role="listitem"><img class="tall" src="${MEDIA}python-ch1-p2.webp" alt="Python with Chai, Chapter 1 preview page" width="409" height="579" loading="lazy"><figcaption>Python with Chai · Chapter 1 preview</figcaption></figure>
       <figure role="listitem"><img class="tall" src="${MEDIA}python-ch3-p2.webp" alt="Python with Chai, Chapter 3 preview page" width="409" height="579" loading="lazy"><figcaption>Python with Chai · Chapter 3 preview</figcaption></figure></div></section>
   <section aria-labelledby="bk-w"><h2 id="bk-w">Why our books</h2>
@@ -123,7 +123,7 @@ function shop(x){
   <section class="bk-faq" aria-labelledby="bk-f"><h2 id="bk-f" style="margin-bottom:12px">Questions</h2>
     <details><summary>What do I get after paying?</summary><p>An instant digital download. Python with Chai comes as PDF + EPUB; AI Job Search comes as a PDF. These are ebooks: nothing is printed or shipped.</p></details>
     <details><summary>Will AI Job Search get me a job?</summary><p>No book can promise that. It gives you tested prompts to prepare a better resume, interview answers and study plan.</p></details>
-    <details><summary>Where do I pay?</summary><p>AI Job Search checks out through our cart (secure payment by Dodo Payments; 10% tax is added) and needs a free login. Python with Chai opens a secure checkout on Gumroad. Money books are sold on the Paisa site and Reasoning Samjho on the Dimaag Dada site.</p></details>
+    <details><summary>Where do I pay?</summary><p>AI Job Search checks out through our cart (secure payment by Dodo Payments; GST is added) and needs a free login. Python with Chai opens a secure checkout on Gumroad. Money books are sold on the Paisa site and Reasoning Samjho on the Dimaag Dada site.</p></details>
     <details><summary>Something wrong with my copy?</summary><p>Email <a href="mailto:samjhowithraj@gmail.com">samjhowithraj@gmail.com</a> with your order number. See also the <a href="#refund">refund page</a>.</p></details></section>
   </div>`;
 }
@@ -134,7 +134,7 @@ function aiPage(x){
     en: ["Resume &amp; LinkedIn: achievements, resume summary, cover letter, career gap, LinkedIn headline and About", "Interview prep: \"Tell me about yourself\", mock interviews, STAR answers, the salary question", "Study smarter: 7-day study plans, quizzes, flashcards, step-by-step solving", "Coding help: explain code, fix errors, SQL, Git", "Office work: emails, meeting notes, Excel formulas, presentations"],
   };
   const li = a => a.map(t => `<li>${t}</li>`).join("");
-  const pg = n => `<figure><img src="${MEDIA}aijob-en-p${n}.webp" alt="AI Job Search sample page ${n}" width="640" height="495" loading="lazy"><figcaption>Sample page ${n}</figcaption></figure>`;
+  const pg = n => `<figure><img class="tall" src="${MEDIA}aijob-a4-p${n}.webp?v=1" alt="AI Job Search sample page ${n}" width="700" height="990" loading="lazy"><figcaption>Sample page ${n}</figcaption></figure>`;
   return `<div class="bk bk-has-sticky">
   <p><a class="bk-link" href="#shop">← All books</a></p>
   <section class="bk-pagehero"><div class="bk-stage" style="border-radius:24px"><span class="bk-pill">English</span><span class="bk-badge">New</span><img src="${MEDIA}aijob-cover.webp?v=2" alt="AI Job Search by Raj: book cover with the Botu robot at a laptop" width="420" height="420" decoding="async"></div>
@@ -142,13 +142,13 @@ function aiPage(x){
       <p class="bk-lead">50 copy-paste AI prompts that help you prepare for a job and study smarter. Every prompt comes with a real AI reply and a one-line tip on why it works. Just change the [brackets] and paste into ChatGPT, Gemini or any AI.</p>
       <div class="bk-price" style="padding:0"><b>${rs(A.price)}</b><span>+ tax · English edition</span></div>
       <div class="bk-buy" id="bk-buy"><a class="bk-btn pri" href="${A.en}" data-bk-buy="book" rel="noopener">Buy now · ${rs(A.price)}</a><button type="button" class="bk-btn" data-bk-cart="book">Add to cart</button></div>
-      <p class="bk-note">Instant PDF download, 89 pages. Checkout is by Dodo Payments through our cart and needs a free login; 10% tax is added. This book helps you prepare; it does not promise a job.</p></div></section>
+      <p class="bk-note">Instant PDF download, 60 pages (A4). Checkout is by Dodo Payments through our cart and needs a free login; GST is added at checkout. This book helps you prepare; it does not promise a job.</p></div></section>
   <section class="bk-get"><b>What you get</b><ul><li>The book as a PDF (English)</li><li>1 free Naukri Saathi resume build with the book${BUILD_NOTE}</li>${KIT_LINE ? `<li>${KIT_LINE}</li>` : ""}<li>A free <a href="/naukri-saathi/">Naukri Saathi demo</a> to try right now</li></ul></section>
   <section aria-labelledby="ai-in"><h2 id="ai-in">What's inside</h2>
-    <div class="bk-box" style="margin-top:12px"><h3>English edition</h3><ul>${li(inside.en)}</ul><p class="bk-note">89-page PDF in English, instant download.</p></div></section>
+    <div class="bk-box" style="margin-top:12px"><h3>English edition</h3><ul>${li(inside.en)}</ul><p class="bk-note">60-page A4 PDF in English, instant download.</p></div></section>
   <section aria-labelledby="ai-pg"><h2 id="ai-pg">Free preview</h2><p class="bk-lead" style="margin:6px 0 14px">Real pages from the book. Download the free sample PDF.</p>
     <div class="bk-pages">${pg(1)}${pg(2)}${pg(3)}</div>
-    <div class="bk-btns" style="margin-top:12px"><a class="bk-btn" href="notes/ai-job-search-sample-en.pdf" target="_blank" rel="noopener">Free sample PDF</a></div></section>
+    <div class="bk-btns" style="margin-top:12px"><a class="bk-btn" href="notes/ai-job-search-sample-en.pdf?v=2" target="_blank" rel="noopener">Free sample PDF</a></div></section>
   <section class="bk-faq" aria-labelledby="ai-q"><h2 id="ai-q" style="margin-bottom:12px">Questions</h2>
     <details><summary>Which AI tools do the prompts work with?</summary><p>ChatGPT, Gemini or any other AI chat tool. You change the [brackets] and paste.</p></details>
     <details><summary>Will this get me a job?</summary><p>No book can promise that. It helps you prepare a better resume, cover letter, interview answers and study plan.</p></details>
@@ -164,10 +164,10 @@ function productData(x){
   const B = x.BOOK, A = x.AIJOB;
   return {
     "ai-job-search": { title:"AI Job Search: 50 AI prompts for jobs + study", eyebrow:"E-book · by Raj", pill:"English", badge:"New", cartId:"book", price:A.price, buy:A.en,
-      gallery:[[MEDIA + "aijob-cover.webp?v=2", "AI Job Search book cover"], [MEDIA + "aijob-en-p1.webp", "Sample page 1"], [MEDIA + "aijob-en-p2.webp", "Sample page 2"], [MEDIA + "aijob-en-p3.webp", "Sample page 3"]],
+      gallery:[[MEDIA + "aijob-cover.webp?v=2", "AI Job Search book cover"], [MEDIA + "aijob-a4-p1.webp?v=1", "Sample page 1"], [MEDIA + "aijob-a4-p2.webp?v=1", "Sample page 2"], [MEDIA + "aijob-a4-p3.webp?v=1", "Sample page 3"]],
       desc:"50 copy-paste AI prompts that help you prepare for a job and study smarter. Every prompt comes with a real AI reply and a one-line tip on why it works.",
       more:"Resume and LinkedIn prompts, interview practice, the salary question and a 7-day study plan. You change the [brackets] and paste into any AI chat tool. It helps you prepare and does not promise a job.",
-      pills:["50 prompts with real replies", "Instant PDF, 89 pages", "Free sample pages", "1 free Naukri Saathi resume build"], more_href:"#ai-job-search", more_label:"Full details and free sample →" },
+      pills:["50 prompts with real replies", "Instant PDF, 60 pages (A4)", "Free sample pages", "1 free Naukri Saathi resume build"], more_href:"#ai-job-search", more_label:"Full details and free sample →" },
     "python-with-chai": { title:"Python with Chai: From Basic to Expert", eyebrow:"E-book · by Raj", pill:"English", cartId:"python-chai", price:B.price, buy:B.buy.en,
       gallery:[[MEDIA + "python-with-chai-cover-a4.webp", "Python with Chai book cover"], [MEDIA + "python-ch1-p2.webp", "Chapter 1 preview page"], [MEDIA + "python-ch3-p2.webp", "Chapter 3 preview page"]],
       desc:"30 illustrated chapters and 300+ pages that take you from print() to decorators and a real project, with chai-shop examples.",
@@ -194,11 +194,11 @@ function productExtra(x){
       why:[["Real replies, not just prompts","Every prompt comes with a real AI reply, so you see what to expect before you paste."],["One-line tip each","A short note on why the prompt works, so you can change it for your own case."],["Made for job and study","Resume, interview, salary talk, study plans, coding help and office work in one place."],["Works with any AI chat tool","ChatGPT, Gemini or any other. You only change the [brackets]."]],
       who:["Freshers writing a first resume","People changing jobs","Students preparing for interviews and exams","Working professionals who want faster emails and notes","Anyone returning to work after a gap"],
       learn:["Write a clear resume summary and achievements","Draft a cover letter for one job","Explain a career gap honestly","Write a LinkedIn headline and About section","Practise \"Tell me about yourself\" and STAR answers","Prepare for the salary question","Build a 7-day study plan","Use AI to explain code, fix errors and write SQL"],
-      details:[["Title","AI Job Search: 50 AI prompts for jobs + study"],["Language","English"],["Format","PDF, instant download"],["Pages","89"],["Prompts","50"],["Edition","First edition"]],
+      details:[["Title","AI Job Search: 50 AI prompts for jobs + study"],["Language","English"],["Format","PDF, A4 portrait, instant download"],["Pages","60"],["Prompts","50, in 5 parts"],["Edition","First edition"]],
       inside:["Resume and LinkedIn: achievements, resume summary, cover letter, career gap, LinkedIn headline and About","Interview prep: \"Tell me about yourself\", mock interviews, STAR answers, the salary question","Study smarter: 7-day study plans, quizzes, flashcards, step-by-step solving","Coding help: explain code, fix errors, SQL, Git","Office work: emails, meeting notes, Excel formulas, presentations"],
-      stats:[["50","prompts"],["89","pages"],["PDF","instant download"]],
-      pages:[[MEDIA + "aijob-en-p1.webp","Sample page 1","A prompt with its real AI reply"],[MEDIA + "aijob-en-p2.webp","Sample page 2","The tip on why it works"],[MEDIA + "aijob-en-p3.webp","Sample page 3","Change the [brackets] and paste"]],
-      faq:[["Which AI tools do the prompts work with?","ChatGPT, Gemini or any other AI chat tool. You change the [brackets] and paste."],["Will this get me a job?","No book can promise that. It helps you prepare a better resume, cover letter, interview answers and study plan."],["What format is it?","A PDF, downloaded after payment through our cart (Dodo Payments). Nothing is printed or shipped."],["What are the Naukri Saathi resume builds?","Naukri Saathi is our job-search helper. The book comes with 1 free build, and you can add 5 builds in the Job-Ready bundle."],["Something wrong with my copy?","Email samjhowithraj@gmail.com with your order number. See the refund page."]]
+      stats:[["50","prompts"],["60","pages, A4"],["PDF","instant download"]],
+      pages:[[MEDIA + "aijob-a4-p1.webp?v=1","Sample page 1","A prompt with its real AI reply"],[MEDIA + "aijob-a4-p2.webp?v=1","Sample page 2","The tip on why it works"],[MEDIA + "aijob-a4-p3.webp?v=1","Sample page 3","Change the [brackets] and paste"]],
+      faq:[["Which AI tools do the prompts work with?","ChatGPT, Gemini or any other AI chat tool. You change the [brackets] and paste."],["Will this get me a job?","No book can promise that. It helps you prepare a better resume, cover letter, interview answers and study plan."],["What format is it?","A PDF, downloaded after payment through our cart (Dodo Payments). Nothing is printed or shipped."],["Will my AI replies match the book?","No. The replies in the book were generated with Claude (claude-haiku-5-5) on 19 Oct 2026. AI replies change every time, so yours will differ."],["What are the Naukri Saathi resume builds?","Naukri Saathi is our job-search helper. The book comes with 1 free build, and you can add 5 builds in the Job-Ready bundle."],["Something wrong with my copy?","Email samjhowithraj@gmail.com with your order number. See the refund page."]]
     },
     "python-with-chai": {
       why:[["Chai-shop examples","One small shop, from print() to a full project, so every idea sticks."],["Every output really run","The code outputs shown in the book were produced by running the code."],["Mistakes with real errors","Common mistakes shown with the real error message and the fix."],["Practice with answers","Exercises at the end of chapters, with answers and cheat sheets."]],
