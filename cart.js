@@ -8,7 +8,10 @@
     { id: "resume-pack", title: "Naukri Saathi resume pack (3 tailored resumes + cover letters)", price: 49, cover: "/img/botu-192.png" },
     { id: "book", title: "AI Job Search book (English) + 1 resume build", price: 149, cover: "/media/books/aijob-cover.webp?v=2" },
     { id: "python-chai", title: "Python with Chai (PDF + EPUB, English)", price: 499, cover: "/media/books/python-with-chai-cover-a4.webp", ext: "https://samjhowithraj.gumroad.com/l/python-with-chai-en" },   // sold on Gumroad until it has a Dodo product
-    { id: "bundle", title: "Job-Ready bundle: AI Job Search book + 5 resume builds", price: 249, cover: "/media/books/aijob-cover.webp?v=2" }
+    { id: "bundle", title: "Job-Ready bundle: AI Job Search book + 5 resume builds", price: 249, cover: "/media/books/aijob-cover.webp?v=2" },
+    { id: "bwa-vol1", title: "Build with AI, Vol 1: Build It (PDF, English)", price: 599, cover: "/media/books/bwa-vol1-cover.webp" },
+    { id: "bwa-vol2", title: "Build with AI, Vol 2: Secure, Ship, Get Hired (PDF, English)", price: 299, cover: "/media/books/bwa-vol2-cover.webp" },
+    { id: "bwa-set", title: "Build with AI: both volumes (PDF, English)", price: 799, cover: "/media/books/bwa-vol1-cover.webp" }
   ];
   var ALIAS = { "book-en": "book" };   // the book is one Dodo product (English only)
   function norm(id) { id = String(id || ""); return ALIAS[id] || id; }
@@ -19,6 +22,7 @@
   function items() {
     var a = load();
     if (a.indexOf("bundle") > -1) a = a.filter(function (x) { return x !== "book"; });   // the bundle already includes the book
+    if (a.indexOf("bwa-set") > -1) a = a.filter(function (x) { return x !== "bwa-vol1" && x !== "bwa-vol2"; });   // the set already includes both volumes
     return a;
   }
   function add(id) { id = norm(id); if (!info(id)) return false; var a = load(); if (a.indexOf(id) < 0) a.push(id); save(a); fire(); return true; }
