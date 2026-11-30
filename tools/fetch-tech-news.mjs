@@ -16,7 +16,7 @@ try {
   const tn = JSON.parse(fs.readFileSync(path.join(ROOT, "tech-news-videos.json"), "utf8")), pl = String(tn.playlist || "").trim();
   if (/^PL[\w-]{10,}$/.test(pl)) for (const v of entries(await get("https://www.youtube.com/feeds/videos.xml?playlist_id=" + pl))) {
     const s = await seconds(v.id);
-    out.set(v.id, { ...v, type: s ? (s > 180 ? "long" : "short") : (/#shorts?/i.test(v.title) ? "short" : "") });
+    out.set(v.id, { ...v, type: s ? (s > 180 ? "long" : "short") : (/#shorts?/i.test(v.title) ? "short" : "long") });
   }
 } catch (e) { console.error("playlist feed failed:", e.message); }
 if (out.size) { fs.writeFileSync(path.join(ROOT, "tech-news-feed.json"), JSON.stringify({ updated: new Date().toISOString(), videos: [...out.values()] }, null, 1) + "\n"); console.log("tech-news-feed.json:", out.size, "videos"); }

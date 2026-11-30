@@ -14,8 +14,8 @@ function take(){ if (!TAKE || !TAKE.text) return ""; return `<section class="nw-
 /* Tech News segment (30 Nov 2026): tech-news-videos.json (Tech PM appends one object per video) + tech-news-feed.json (latest 15 playlist items, written by the daily build). Manual entries win; newest first. */
 function tnMerge(m, f){
  const seen = new Map();
- for (const v of ((f && f.videos) || [])) if (v && v.id) seen.set(v.id, { id: v.id, title: v.title || "", date: v.date || "", type: v.type || (/#shorts?/i.test(v.title || "") ? "short" : "") });
- for (const v of ((m && m.videos) || [])) if (v && v.id) { const o = seen.get(v.id) || {}; seen.set(v.id, { id: v.id, title: v.title || o.title || "", date: v.date || o.date || "", type: v.type || o.type || (/#shorts?/i.test(v.title || o.title || "") ? "short" : "") }); }
+ for (const v of ((f && f.videos) || [])) if (v && v.id) seen.set(v.id, { id: v.id, title: v.title || "", date: v.date || "", type: v.type || (/#shorts?/i.test(v.title || "") ? "short" : "long") });
+ for (const v of ((m && m.videos) || [])) if (v && v.id) { const o = seen.get(v.id) || {}; seen.set(v.id, { id: v.id, title: v.title || o.title || "", date: v.date || o.date || "", type: v.type || o.type || (/#shorts?/i.test(v.title || o.title || "") ? "short" : "long") }); }
  const list = [...seen.values()];
  list.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
  return { playlist: (m && m.playlist) || "", videos: list };
