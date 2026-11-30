@@ -947,7 +947,7 @@ print(f"{naam} bhai, aapka bill {bill} rupaye!")`), output:"Aapka naam? Raj\nKit
   ]
 },
 {
-  id: "agentic", title: "Agentic AI with Bunty", tag: "Season 1 · 6 episodes live",
+  id: "agentic", title: "Agentic AI with Bunty", tag: "Season 1 · 7 episodes live",
   playlist: "https://www.youtube.com/playlist?list=PLFXyjVk2qV6A",   // "Agentic AI 🤖: Bunty ki kahani (Season 1)"
   cover: "media/agentic-1.jpg", wide: true,
   blurb: "AI agents without the jargon. Bunty, the AI intern at Samjho Pvt Ltd, learns one new idea in every episode.",
@@ -999,7 +999,18 @@ print(f"{naam} bhai, aapka bill {bill} rupaye!")`), output:"Aapka naam? Raj\nKit
         "Next time, before starting, Bunty reads the diary.",
         "Result: \"Sir, chocolate cake ordered! And the balloons online too.\""],
       practice:["Think of a helper (an app, a friend, an assistant). What one thing should it remember about you?","Write 3 lines for Bunty's diary about a party you plan every year.","What should Bunty NOT write in the diary? (Think: passwords, private things.)"],
-      takeaway:"An agent's memory: write the important things down, and read them next time. Next: Part 7, Bunty gets helpers." },
+      takeaway:"An agent's memory: write the important things down, and read them next time. Next: Part 7, Bunty's team." },
+    { id:"agentic-7", title:"Bunty's team: Planner, Worker, Checker", videoSoon:"Short coming soon",
+      concept:["Bunty can plan, loop and remember. But a whole birthday party is too much for one agent: the cake, the guest list, the decoration, all at once!",
+        "So Raj gave Bunty a <b>team</b> of three agents. Each one has one clear job:",
+        "Here is the team at work. Bunty (the Worker) says: \"Sir, the cake order is done!\" The Checker says: \"Wait! It was a chocolate cake, not vanilla.\" One agent's mistake is caught by another. That is an <b>agent team</b>.",
+        "One thing to remember: in a team, every agent's job must be clear. If two agents do the same thing, they get in each other's way.",
+        "This is a tiny example to show the idea. Real systems can be much more complicated."],
+      list:["<b>Planner</b>: splits the big goal into small steps.", "<b>Worker</b>: does each step. Order the cake, send the cards.", "<b>Checker</b>: looks at the result and says if the work is right or wrong."],
+      code:"# Bunty's team: a Planner, a Worker and a Checker (no AI model needed, just the idea)\nWANTED = {\"cake\": \"chocolate\", \"cards\": 12}\n\ndef planner(goal):\n    # Planner: split the big goal into small steps\n    return [(\"cake\", goal[\"cake\"]), (\"cards\", goal[\"cards\"])]\n\ndef worker(step, attempt):\n    # Worker: does one step (the first cake order has a mistake, on purpose)\n    kind, value = step\n    if kind == \"cake\" and attempt == 1:\n        return (\"cake\", \"vanilla\")\n    return (kind, value)\n\ndef checker(step, result):\n    # Checker: compares the result with what was wanted\n    return step == result\n\nfor step in planner(WANTED):\n    for attempt in (1, 2):\n        result = worker(step, attempt)\n        ok = checker(step, result)\n        print(f\"{step[0]}: Worker did {result[1]} -> Checker: {'OK' if ok else 'WRONG, try again'}\")\n        if ok:\n            break\nprint(\"Party plan ready!\")",
+      output:"cake: Worker did vanilla -> Checker: WRONG, try again\ncake: Worker did chocolate -> Checker: OK\ncards: Worker did 12 -> Checker: OK\nParty plan ready!",
+      practice:["Change <code>WANTED</code> to a <code>vanilla</code> cake. Does the Checker still catch the mistake?", "Make the Worker also get the cards wrong on the first try. What does the output show?", "Add a third step to the Planner: <code>(\"balloons\", 20)</code>. Does the Worker and Checker loop handle it without any other change?"],
+      takeaway:"An agent team splits the work: a Planner makes the steps, a Worker does them, a Checker catches mistakes. Next: Part 8, how the agents join their work together." },
     ...["Hallucination","Reflection","Permission","Recap"].map(soon) ]},
   { title: "Coming seasons", lessons:
     ["Season 2 · Bunty's brain (LLMs, prompts, tokens, RAG)","Season 3 · Bunty's tools (APIs, MCP, browser)","Season 4 · Bunty's team (multi-agent)","Season 5 · Keeping Bunty in check (safety)","Season 6 · Build your own Bunty (hands-on)"].map(soon) }

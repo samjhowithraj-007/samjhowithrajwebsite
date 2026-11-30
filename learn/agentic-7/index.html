@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunty's team: Planner, Worker, Checker | Agentic AI with Bunty lesson 7</title>
+<meta name="description" content="Bunty can plan, loop and remember. But a whole birthday party is too much for one agent: the cake, the guest list, the decoration, all at once! So Raj gave Bunty a team of three agents: Planner, Worke">
+<link rel="canonical" href="https://www.techsamjhoraj.com/learn/agentic-7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tech Samjho Raj">
+<meta property="og:title" content="Bunty's team: Planner, Worker, Checker | Agentic AI with Bunty lesson 7">
+<meta property="og:description" content="Bunty can plan, loop and remember. But a whole birthday party is too much for one agent: the cake, the guest list, the decoration, all at once! So Raj gave Bunty a team of three agents: Planner, Worke">
+<meta property="og:url" content="https://www.techsamjhoraj.com/learn/agentic-7/">
+<meta property="og:image" content="https://www.techsamjhoraj.com/img/og-card.jpg">
+<meta property="og:image:alt" content="Tech Samjho Raj logo: Raj's drawn portrait and the words Free Python + AI lessons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050b17">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://www.techsamjhoraj.com/learn/agentic-7/#lesson","name":"Bunty's team: Planner, Worker, Checker","description":"Bunty can plan, loop and remember. But a whole birthday party is too much for one agent: the cake, the guest list, the decoration, all at once! So Raj gave Bunty a team of three agents: Planner, Worke"Bunty, order the cake.\" Bunty asked: \"Sir, which cake?\" Raj had told him last…","url":"https://www.techsamjhoraj.com/learn/agentic-7/","learningResourceType":"lesson","educationalLevel":"Beginner","inLanguage":"en","publisher":{"@id":"https://www.techsamjhoraj.com/#org"},"author":{"@type":"Person","name":"Raj"},"isPartOf":{"@type":"Course","name":"Agentic AI with Bunty","url":"https://www.techsamjhoraj.com/agentic-ai/","provider":{"@id":"https://www.techsamjhoraj.com/#org"}}},{"@type":"Organization","@id":"https://www.techsamjhoraj.com/#org","name":"Tech Samjho Raj","url":"https://www.techsamjhoraj.com/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.techsamjhoraj.com/"},{"@type":"ListItem","position":2,"name":"Agentic AI with Bunty","item":"https://www.techsamjhoraj.com/agentic-ai/"},{"@type":"ListItem","position":3,"name":"Bunty's team: Planner, Worker, Checker","item":"https://www.techsamjhoraj.com/learn/agentic-7/"}]}</script>
+<style>:root{--bg:#050b17;--card:#0a1628;--fg:#f4f8ff;--mut:#9fb4c8;--line:#1c6f86;--gold:#25e0e6;--cy:#25e0e6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(37,224,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,224,230,.05) 1px,transparent 1px);background-size:46px 46px;color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--cy)}header,main,footer{max-width:920px;margin:0 auto;padding:0 18px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:16px;padding-bottom:14px;border-bottom:1px solid #12404f}
+header .logo{font:800 21px "Segoe UI",system-ui;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:10px}header .logo::before{content:"";width:40px;height:40px;background:url(/img/rd/botu.png) center/contain no-repeat}header .logo span{color:var(--cy)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:15px}header nav a{text-decoration:none;color:#d5e6f5;padding:6px 14px;border:1px solid transparent;border-radius:999px}header nav a:hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(37,224,230,.3)}
+main{padding-top:30px;padding-bottom:34px}h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.035em;margin:.2em 0 .4em;font-weight:800}h2{font-size:25px;margin:1.6em 0 .4em;letter-spacing:-.02em}h3{font-size:19px;margin:1.2em 0 .3em}
+p,li{color:#c8dcee}.crumb{font-size:14px;color:var(--mut)}.lead{font-size:19px;color:var(--fg)}
+.cta{display:inline-block;background:#14d3dc;color:#04101c;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;margin:8px 10px 8px 0;box-shadow:0 0 22px rgba(20,211,220,.35)}.cta.alt{background:transparent;color:var(--cy);border:2px solid var(--cy);box-shadow:none}
+pre{background:#050f1e;border:1px solid #12404f;border-radius:14px;padding:14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,Consolas,monospace;color:#b5f3ff}
+.card{background:rgba(8,20,38,.88);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin:12px 0;box-shadow:0 0 18px rgba(37,224,230,.08)}
+ul.lessons{padding-left:20px}ul.lessons li{margin:4px 0}
+details{background:rgba(8,20,38,.88);border:1.5px solid var(--line);border-radius:16px;padding:10px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid #12404f;padding-top:18px;padding-bottom:36px;font-size:14.5px;color:var(--mut)}footer a{margin-right:12px}
+img{max-width:100%;height:auto;border-radius:14px}</style>
+</head>
+<body>
+<header><a class="logo" href="/"><span>Tech</span> Samjho Raj</a>
+<nav aria-label="Site"><a href="/python/">Python</a><a href="/chatbot/">Chatbot</a><a href="/agentic-ai/">AI agents</a><a href="/python-book/">Book</a><a href="https://www.dimaagdada.com/#play">Dada World</a><a href="/hinglish/">Hinglish</a><a href="/hi/">हिंदी</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/agentic-ai/">Agentic AI with Bunty</a> › Lesson 7</p>
+<h1>Bunty&#x27;s team: Planner, Worker, Checker</h1>
+<p class="lead">Agentic AI with Bunty, lesson 7. Simple English notes, free.</p>
+<p><a class="cta" href="/#agentic-7">Open the interactive lesson</a></p>
+<h2>The idea</h2>
+<p>Bunty can plan, loop and remember. But a whole birthday party is too much for one agent: the cake, the guest list, the decoration, all at once!</p>
+<p>So Raj gave Bunty a <b>team</b> of three agents. Each one has one clear job:</p>
+<ul><li><b>Planner</b>: splits the big goal into small steps.</li><li><b>Worker</b>: does each step. Order the cake, send the cards.</li><li><b>Checker</b>: looks at the result and says if the work is right or wrong.</li></ul>
+<p>Here is the team at work. Bunty (the Worker) says: "Sir, the cake order is done!" The Checker says: "Wait! It was a chocolate cake, not vanilla." One agent's mistake is caught by another. That is an <b>agent team</b>.</p>
+<p>One thing to remember: in a team, every agent's job must be clear. If two agents do the same thing, they get in each other's way.</p>
+
+<h2>The code: Bunty's team in Python</h2>
+<p>This is the same idea in a few lines of plain Python. Nothing to install and no AI model is needed. Save it as <code>bunty_team.py</code>:</p>
+<pre><code># Bunty&#x27;s team: a Planner, a Worker and a Checker (no AI model needed, just the idea)
+WANTED = {&quot;cake&quot;: &quot;chocolate&quot;, &quot;cards&quot;: 12}
+
+def planner(goal):
+    # Planner: split the big goal into small steps
+    return [(&quot;cake&quot;, goal[&quot;cake&quot;]), (&quot;cards&quot;, goal[&quot;cards&quot;])]
+
+def worker(step, attempt):
+    # Worker: does one step (the first cake order has a mistake, on purpose)
+    kind, value = step
+    if kind == &quot;cake&quot; and attempt == 1:
+        return (&quot;cake&quot;, &quot;vanilla&quot;)
+    return (kind, value)
+
+def checker(step, result):
+    # Checker: compares the result with what was wanted
+    return step == result
+
+for step in planner(WANTED):
+    for attempt in (1, 2):
+        result = worker(step, attempt)
+        ok = checker(step, result)
+        print(f&quot;{step[0]}: Worker did {result[1]} -&gt; Checker: {&#x27;OK&#x27; if ok else &#x27;WRONG, try again&#x27;}&quot;)
+        if ok:
+            break
+print(&quot;Party plan ready!&quot;)</code></pre>
+<p>Run it: <code>python bunty_team.py</code></p>
+<pre><code>cake: Worker did vanilla -&gt; Checker: WRONG, try again
+cake: Worker did chocolate -&gt; Checker: OK
+cards: Worker did 12 -&gt; Checker: OK
+Party plan ready!</code></pre>
+<p>The first cake order is wrong on purpose. The Checker sees that <code>vanilla</code> is not <code>chocolate</code>, so the Worker tries again and gets it right. The cards step is right on the first try. This is a tiny example to show the idea. Real systems can be much more complicated.</p>
+<details><summary>Try it: change the code</summary><ul><li>Change <code>WANTED</code> to a <code>vanilla</code> cake. Does the Checker still catch the mistake?</li><li>Make the Worker also get the cards wrong on the first try. What does the output show?</li><li>Add a third step to the Planner: <code>("balloons", 20)</code>. Does the Worker and Checker loop handle it without any other change?</li></ul></details>
+
+<h2>Remember</h2>
+<p>An agent team splits the work: a Planner makes the steps, a Worker does them, a Checker catches mistakes. Next: Part 8, how the agents join their work together.</p>
+<p>← <a href="/learn/agentic-6/">Memory: write it down, read it next time</a></p>
+<p>All lessons: <a href="/agentic-ai/">Agentic AI with Bunty</a></p>
+</main>
+<footer><p>© 2026 Tech Samjho Raj · Free Python and AI lessons · No tracking, no cookies</p>
+<p><a href="/#terms">Terms</a><a href="/#refund">Refunds</a><a href="/#shipping">Shipping and delivery</a><a href="/#contact">Contact</a><a href="/#privacy">Privacy</a></p>
+<p><a href="https://www.youtube.com/@SamjhowithRaj">YouTube</a><a href="https://whatsapp.com/channel/0029VbDWZ7lEawdpgGPw5t0y">WhatsApp</a><a href="https://t.me/techsamjhoraj">Telegram</a></p></footer>
+</body>
+</html>
