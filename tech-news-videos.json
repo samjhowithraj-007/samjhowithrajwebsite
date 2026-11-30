@@ -1,6 +1,6 @@
 {
  "_how": "Tech PM: add one object per public Tech News video to \"videos\" (newest anywhere; the page sorts by date). id = YouTube video id, date = YYYY-MM-DD, type = short or long, title = the YouTube title. Put the playlist id (PL...) in \"playlist\"; the daily site build then also reads the latest 15 playlist items by itself, and entries here win over the feed. Only videos of the Tech News Decode playlist belong here.",
- "playlist": "",
+ "playlist": "PLZPtP3SSCm54",
  "videos": [
   {
    "id": "S_tfqysZsjg",
