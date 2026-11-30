@@ -9,7 +9,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const get = async (u, h = {}) => { const r = await fetch(u, { headers: { "user-agent": UA, "accept-language": "en-US,en;q=0.9", cookie: "CONSENT=YES+1; SOCS=CAI", ...h }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(u + " " + r.status); return r.text(); };
 const tag = (x, t) => { const a = x.indexOf("<" + t); if (a < 0) return ""; const b = x.indexOf(">", a) + 1, c = x.indexOf("</" + t + ">", b); return c < 0 ? "" : x.slice(b, c); };
 const clean = s => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
-const entries = xml => xml.split(/<entry>/i).slice(1, 16).map(e => ({ id: clean(tag(e, "yt:videoId")), title: clean(tag(e, "title")), date: clean(tag(e, "published")).slice(0, 10) })).filter(v => v.id);
+const entries = xml => xml.split(/<entry>/i).slice(1, 16).map(e => ({ id: clean(tag(e, "yt:videoId")), title: clean(tag(e, "title")), date: clean(tag(e, "published")) })).filter(v => v.id);
 async function seconds(id) { try { const h = await get("https://www.youtube.com/watch?v=" + id); const m = h.match(/"lengthSeconds":"(\d+)"/); return m ? +m[1] : null; } catch { return null; } }
 const out = new Map(); if (process.env.TNDEBUG) console.log("debug on");
 try {
