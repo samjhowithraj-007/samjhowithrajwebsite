@@ -1,17 +1,11 @@
 {
- "_how": "Tech PM: add one object per public Tech News video to \"videos\" (newest anywhere; the page sorts by date). id = YouTube video id, date = YYYY-MM-DD, type = short or long, title = the YouTube title. Put the playlist id (PL...) in \"playlist\"; the daily site build then also reads the latest 15 playlist items by itself, and entries here win over the feed.",
+ "_how": "Tech PM: add one object per public Tech News video to \"videos\" (newest anywhere; the page sorts by date). id = YouTube video id, date = YYYY-MM-DD, type = short or long, title = the YouTube title. Put the playlist id (PL...) in \"playlist\"; the daily site build then also reads the latest 15 playlist items by itself, and entries here win over the feed. Only videos of the Tech News Decode playlist belong here.",
  "playlist": "",
  "videos": [
   {
    "id": "S_tfqysZsjg",
    "title": "Kya 2036 mein paisa bekaar hoga? Musk ki 3 baatein decode",
    "date": "2026-11-23",
-   "type": "long"
-  },
-  {
-   "id": "aWJ-qYAHzzg",
-   "title": "ChatGPT jhooth kyun bolta hai? LLM kya hai? Chai se samjho | AI Explainer",
-   "date": "2026-10-30",
    "type": "long"
   }
  ]
