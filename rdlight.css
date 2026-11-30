@@ -232,3 +232,12 @@ html,body{overflow-x:clip}
 pre code,pre.rl-code code,.rl-code code,.rt-out code{background:none!important;padding:0!important;color:inherit!important;font-size:inherit}
 :root[data-theme="light"] .rt-out .rt-t td{color:#d9f1f5;border-color:#4a4d50}
 :root[data-theme="light"] .rt-out .rt-t th{background:#2d3033;color:#7dd3fc;border-color:#4a4d50}
+
+/* Tech News segment */
+.tn-lead{margin-bottom:16px}.tn-lead h3{margin:10px 0 2px}.tn-meta{margin:0;color:#3d4247;font-size:14px}
+.tn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tn-c{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid #d1d7dc;background:#fff;border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:inherit}.tn-c.on{border-color:#5b5bd6;box-shadow:0 0 0 2px rgba(91,91,214,.25)}
+.tn-th{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}.tn-th img{width:100%;height:100%;object-fit:cover;display:block}
+.tn-k{position:absolute;left:6px;top:6px;font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#1f2a6b;color:#fff}.tn-k.tn-s{background:#c2410c}
+.tn-c b{font-size:14.5px;line-height:1.3}.tn-c small{color:#555b7a;font-size:12.5px}
+:root:not([data-theme="light"]) .tn-c{background:#0a1628;border-color:#1c4a5f;color:#fff}:root:not([data-theme="light"]) .tn-meta,:root:not([data-theme="light"]) .tn-c small{color:#b5c6d6}

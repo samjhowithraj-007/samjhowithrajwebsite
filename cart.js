@@ -143,7 +143,7 @@
     dodoLoad.then(go, function () { location.href = url; });
     return true;
   }
-  function ensureCo() { if (!co) { co = document.createElement("div"); co.className = "tsr-co"; co.setAttribute("role", "dialog"); co.setAttribute("aria-modal", "true"); document.body.appendChild(co); co.addEventListener("click", function (e) { if (e.target === co || e.target.hasAttribute("data-co-x")) { showExit("leave"); return; } if (e.target.hasAttribute("data-co-stay")) { review(); return; } if (e.target.hasAttribute("data-co-leave")) { co.classList.remove("on"); render(); return; } if (e.target.hasAttribute("data-co-go")) { var b = e.target; b.disabled = true; b.textContent = "Opening payment..."; checkout().then(function () { b.disabled = false; b.textContent = "Continue to payment"; }); } }); } }
+  function ensureCo() { css(); if (!co) { co = document.createElement("div"); co.className = "tsr-co"; co.setAttribute("role", "dialog"); co.setAttribute("aria-modal", "true"); document.body.appendChild(co); co.addEventListener("click", function (e) { if (e.target === co || e.target.hasAttribute("data-co-x")) { showExit("leave"); return; } if (e.target.hasAttribute("data-co-stay")) { review(); return; } if (e.target.hasAttribute("data-co-leave")) { co.classList.remove("on"); render(); return; } if (e.target.hasAttribute("data-co-go")) { var b = e.target; b.disabled = true; b.textContent = "Opening payment..."; checkout().then(function () { b.disabled = false; b.textContent = "Continue to payment"; }); } }); } }
   function review() {
     var a = items(); if (!a.length) return;
     ensureCo();
