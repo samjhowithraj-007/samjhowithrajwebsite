@@ -1,5 +1,12 @@
 {
- "_how": "Tech PM: add one object per public Tech News video to \"videos\" (newest anywhere; the page sorts by date). id = YouTube video id, date = YYYY-MM-DD, type = short or long, title = the YouTube title. Put the playlist id (PL...) in \"playlist\"; the daily site build then also reads the latest 15 playlist items by itself, and entries here win over the feed. Only videos of the Tech News Decode playlist belong here.",
+ "_how": "Tech PM: add one object per public Tech News video to \"videos\" (newest anywhere; the page sorts by date). id = YouTube video id, date = YYYY-MM-DD, type = short or long, title = the YouTube title. Put the playlist id (PL...) in \"playlist\"; the daily site build then also reads the latest 15 playlist items by itself, and entries here win over the feed. Only videos of the Tech News Decode playlist belong here. The GitHub build cannot read video lengths, so a Short whose title has no #shorts must be listed here with type short.",
  "playlist": "PLZPtP3SSCm54",
- "videos": []
+ "videos": [
+  {
+   "id": "RLz6BYG14bM",
+   "title": "Riemann Hypothesis + AI: proof aaya, par abhi solved nahi?",
+   "date": "2026-12-01T00:39:20+00:00",
+   "type": "short"
+  }
+ ]
 }
