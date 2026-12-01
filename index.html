@@ -811,7 +811,7 @@ for i in range(1, 4):
   ]}]
 },
 {
-  id: "chatbot", title: "AI + Python: Build a Chai Chatbot", tag: "50 lessons · 9 parts live",
+  id: "chatbot", title: "AI + Python: Build a Chai Chatbot", tag: "50 lessons · 10 parts live",
   cover: "media/chatbot-1.jpg",
   blurb: "Build your own chatbot with Python. Start with a simple rule-based bot and grow it into a Claude-powered bot, a web app and an AI agent.",
   modules: [
@@ -950,7 +950,25 @@ print(f"{naam} bhai, aapka bill {bill} rupaye!")`), output:"Aapka naam? Raj\nKit
 print("Aapka bill:", chai * 10)`), output:"Kitni chai? teen\nNumber likho, jaise 3\nKitni chai? 3\nAapka bill: 30",
       practice:["Press Run: the Input box has teen first and then 3. Watch the bot ask again.","Change the message in <code>except</code> to your own words.","Type two wrong answers in a row (for example <code>abc</code> and <code>chai</code>) before 3. Does the bot keep asking?"],
       takeaway:"try = attempt it, except = what to do if it fails. The bot no longer crashes. Next: Part 10, clean up the code with def." },
-    ...["Clean up the code (def reply)"].map(soon) ]},
+    { id:"chatbot-10", title:"Clean up the code: def + return", videoSoon:"Short coming soon",
+      concept:["By now the bot does a lot: it shows the menu, adds the bill, handles wrong input. But the code is a mess, with everything piled up in one place!",
+        "The fix is a <b>function</b>: a small box of code with its own name. Think of a mixer: put daal in, press the button, paste comes out. You do not think about what happens inside every time.",
+        "In Python you make the box with <code>def</code>. <code>def reply(msg):</code> is a box called reply. The customer's message goes in as <code>msg</code>.",
+        "<code>return</code> sends the answer out of the box. The last <code>return</code> catches everything the bot does not understand: <i>Samjha nahi, phir se likho</i>."],
+      list:["<code>def reply(msg):</code> makes the box. Everything indented under it belongs to the box.", "<code>msg.lower()</code> makes the message small letters, so <code>Menu</code> and <code>menu</code> both work.", "<code>return</code> gives the answer back and the box stops there. If nothing matches, the last <code>return</code> runs.", "Now the bot's brain is in one place. To add a new answer, add it inside this one box."],
+      code:PY(`def reply(msg):
+    msg = msg.lower()
+    if "menu" in msg:
+        return "Chai ₹10, Samosa ₹15"
+    if "chai" in msg:
+        return "Garam chai aa rahi hai! ☕"
+    return "Samjha nahi, phir se likho"
+
+print(reply("Menu dikhao"))
+print(reply("Ek chai dena"))
+print(reply("Pizza hai?"))`), output:"Chai ₹10, Samosa ₹15\nGaram chai aa rahi hai! ☕\nSamjha nahi, phir se likho",
+      practice:["Press Run and read the three answers. Which <code>return</code> gave each one?", "Change the last test line to <code>reply(\"Samosa hai?\")</code>. What does the bot say? Why?", "Add a new answer inside the box: if <code>\"bill\"</code> is in the message, return <code>\"Bill kitna? Part 8 yaad hai!\"</code>. Put it above the last <code>return</code>."],
+      takeaway:"def makes the box, return gives the answer back. The bot's brain now lives in one place. Next: Part 11." }, ]},
   { title: "Season 2 · Give the bot an AI brain (Claude API)", lessons:
     ["When rules aren't enough","What is an API?","Keep your secret key safe","Your first AI conversation","Give the bot a personality","AI forgets! (chat history)","The AI chat loop","Give the AI the menu (tools)","Save money and avoid errors","Season finale: the AI Chai Bot is ready!"].map(soon) },
   { title: "Season 3 · Bot superpowers", lessons:
