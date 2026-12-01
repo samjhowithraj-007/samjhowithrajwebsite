@@ -2,7 +2,7 @@
    Rules: no ratings or sales counts, ebook wording, no job guarantee, buy buttons stay on Gumroad until DODO_LIVE is true,
    nothing copied from other bookshops. Prices come from the site's BOOK and AIJOB constants. */
 (function(){
-const PYLIBS_LIVE = false;   // set true only when the Worker CART map has "python-libraries" (Live Dodo pdt_0Nt6dszRLG4xgDIlnZzWG) and the Dodo Manager confirms
+const PYLIBS_LIVE = true;   // set true only when the Worker CART map has "python-libraries" (Live Dodo pdt_0Nt6dszRLG4xgDIlnZzWG) and the Dodo Manager confirms
 const BWA_LIVE = true;   // Build with AI Dodo products are LIVE (29 Nov 2026); Worker CART map must include bwa-vol1, bwa-vol2, bwa-set
 const DODO_LIVE = true;   // set true only when the Dodo products + Naukri Saathi builds are live; until then the build lines say "coming with the new checkout"
 const CAREER_KIT_LIVE = true;   // set true only after the Delivery Manager says "approved: Career Kit"
@@ -351,7 +351,7 @@ function productPage(x, slug){
       ${d.cartId ? `<div class="pp-pay" aria-label="Payment methods"><b>Pay your way</b><span>Cards</span><span>UPI</span><span>RuPay</span><span>Apple Pay</span><span>and more, shown on the secure page for your country</span></div>` : ""}
       ${d.soon ? "" : `<ul class="pp-trust"><li><b>Instant download</b> after payment</li><li><b>Run the code live:</b> free sample labs open in Google Colab</li><li><b>Free sample first</b> before you pay</li></ul>`}
       <p class="bk-note">English edition. Ebook: nothing is printed or shipped. No job promise and no income promise.</p></div></section>
-  <section class="pp-pick" aria-labelledby="pp-h"><h2 id="pp-h">Choose your books</h2><p class="bk-lead" style="margin:6px 0 12px">Tick the books you want and add them to your cart together. Books sold on Gumroad or not released yet cannot be added here.</p>
+  <section class="pp-pick" aria-labelledby="pp-h"><h2 id="pp-h">Choose your books</h2><p class="bk-lead" style="margin:6px 0 12px">Tick the books you want and add them to your cart together. Books not released yet cannot be added here.</p>
     <div class="pp-rows">${rows}</div>
     <div class="pp-sum"><span id="pp-sum">Nothing selected</span><button type="button" class="bk-btn pri" data-pp-add>Add selected to cart</button></div>
     <p class="bk-note" id="pp-msg" aria-live="polite"></p></section>
