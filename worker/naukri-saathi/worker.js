@@ -185,10 +185,12 @@ async function multiState(env, raw) {
 // Never add a CART_MAP env var: it would replace this whole map.
 // TECH SAMJHO RAJ (owner: Dodo Manager, with the Website session): Naukri Saathi resume pack, AI Job Search book and bundle, Build with AI books.
 const CART_TECH = { "resume-pack": "pdt_0Nsfhn6O668Dyh0u4DfzT", "book": "pdt_0NsfqBgckSldyix31WYqk", "bundle": "pdt_0Nsfq752nERacUSGTvobA",
-  "bwa-vol1": "pdt_0Nt10SrekIJg2LPlMDza0", "bwa-vol2": "pdt_0Nt10ko6xmpcXIPuIYDhp", "bwa-set": "pdt_0Nt117y1tBMUB8AQmIuoX" };
+  "bwa-vol1": "pdt_0Nt10SrekIJg2LPlMDza0", "bwa-vol2": "pdt_0Nt10ko6xmpcXIPuIYDhp", "bwa-set": "pdt_0Nt117y1tBMUB8AQmIuoX",
+  "python-libraries": "pdt_0Nt6dszRLG4xgDIlnZzWG" };
 const BUNDLES_TECH = { "bundle": ["book"], "bwa-set": ["bwa-vol1", "bwa-vol2"] };   // bundle id: singles it already contains
 // PAISA SAMJHO RAJ (owner: Money PM, with the Paisa website session): Money Book 1 and its bundle.
-const CART_PAISA = { "paisa-book-1-en": "pdt_0NsjpuTI6IjTfSIH4gfLA", "paisa-book-1-hi": "pdt_0Nsjpyd7tpJQMomAyJ8ZH", "money-bundle": "pdt_0Nt12SGwXFZohrPvb6tzH" };
+const CART_PAISA = { "paisa-book-1-en": "pdt_0NsjpuTI6IjTfSIH4gfLA", "paisa-book-1-hi": "pdt_0Nsjpyd7tpJQMomAyJ8ZH", "money-bundle": "pdt_0Nt12SGwXFZohrPvb6tzH",
+  "paisa-tracker": "pdt_0Nt8F2Rp6hJxzqsaRpjd7", "paisa-planner": "pdt_0Nt8F5CF64ESY4bxTHWf6" };
 const BUNDLES_PAISA = { "money-bundle": ["paisa-book-1-en", "paisa-book-1-hi"] };
 // DIMAAG DADA (owner: Dada PM / Dimaag Dada website session): no products yet. Add the reasoning puzzle books here when they move to Dodo.
 const CART_DADA = {};
