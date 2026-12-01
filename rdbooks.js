@@ -2,6 +2,7 @@
    Rules: no ratings or sales counts, ebook wording, no job guarantee, buy buttons stay on Gumroad until DODO_LIVE is true,
    nothing copied from other bookshops. Prices come from the site's BOOK and AIJOB constants. */
 (function(){
+const PYLIBS_LIVE = false;   // set true only when the Worker CART map has "python-libraries" (Live Dodo pdt_0Nt6dszRLG4xgDIlnZzWG) and the Dodo Manager confirms
 const BWA_LIVE = true;   // Build with AI Dodo products are LIVE (29 Nov 2026); Worker CART map must include bwa-vol1, bwa-vol2, bwa-set
 const DODO_LIVE = true;   // set true only when the Dodo products + Naukri Saathi builds are live; until then the build lines say "coming with the new checkout"
 const CAREER_KIT_LIVE = true;   // set true only after the Delivery Manager says "approved: Career Kit"
@@ -42,8 +43,9 @@ function cards(B, A){
   return [
     { cats:["tech"], cartId:"python-chai", title:"Python with Chai", pill:"English", cover:MEDIA + "python-with-chai-cover-a4.webp", w:560, h:792, alt:"Python with Chai: 3D view of the navy book with a chai glass on the cover", mascot:"img/botu-192.png",
       meta:"30 chapters · 300+ pages · PDF + EPUB · for beginners", price:B.price, priceNote:"", href:"#p/python-with-chai", buy:pyBuy, buyLabel:"Buy " + rs(B.price), preview:"#book", previewLabel:"Free preview →" },
-    { cats:["tech"], title:"Python Libraries Made Easy", pill:"English", badge:"Coming soon", cover:MEDIA + "pylibs-cover.webp?v=2", w:560, h:792, alt:"Python Libraries Made Easy, book cover", mascot:"img/botu-192.png",
-      meta:"19 libraries, one per chapter · 64 pages · free sample of 11 pages", href:"#p/python-libraries", price:299, priceNote:"+ tax", preview:"notes/python-libraries-made-easy-sample.pdf", previewExt:1, previewLabel:"Sample PDF →" },
+    { cats:["tech"], title:"Python Libraries Made Easy", pill:"English", badge:PYLIBS_LIVE ? "New" : "Coming soon", cover:MEDIA + "pylibs-cover.webp?v=2", w:560, h:792, alt:"Python Libraries Made Easy, book cover", mascot:"img/botu-192.png",
+      meta:"19 libraries, one per chapter · 64 pages · free sample of 11 pages", href:"#p/python-libraries", price:299, priceNote:"+ tax", preview:"notes/python-libraries-made-easy-sample.pdf", previewExt:1, previewLabel:"Sample PDF →",
+      ...(PYLIBS_LIVE ? { cartId:"python-libraries", buy:"#shop", buyLabel:"Buy now · " + rs(299) } : {}) },
     { cats:["tech"], title:"Build with AI, Vol 1: Build It", pill:"Vol 1 of 2", badge:BWA_LIVE ? "New" : "Coming soon", cover:MEDIA + "bwa-vol1-cover.webp", w:560, h:792, alt:"Build with AI, Volume 1: Build It, book cover", mascot:"img/botu-192.png",
       meta:"Days 1-76 · 20 blocks · one idea and one lab a day · 240 pages A4 · free 37-page sample", href:"#p/build-with-ai-vol1", price:599, priceNote:"+ tax", preview:"notes/build-with-ai-sample.pdf?v=5", previewExt:1, previewLabel:"Sample PDF →", preview2:"notes/ai100-sample-labs.zip", preview2Label:"Labs zip →",
       ...(BWA_LIVE ? { cartId:"bwa-vol1", buy:"#shop", buyLabel:"Buy now · " + rs(599) } : {}) },
@@ -173,7 +175,7 @@ function productData(x){
       desc:"30 illustrated chapters and 300+ pages that take you from print() to decorators and a real project, with chai-shop examples.",
       more:"120+ examples where every output was really run, common mistakes with real error messages, practice with answers, cheat sheets and an index. PDF + EPUB in every purchase.",
       pills:["30 chapters, 300+ pages", "Every output really run", "Free chapter previews", "PDF + EPUB"], more_href:"#book", more_label:"Free preview and details →", sold:"Sold on Gumroad" },
-    "python-libraries": { title:"Python Libraries Made Easy", eyebrow:"E-book · by Raj", pill:"English", badge:"Coming soon", soon:1, price:299,
+    "python-libraries": { title:"Python Libraries Made Easy", eyebrow:"E-book · by Raj", pill:"English", badge:PYLIBS_LIVE ? "New" : "Coming soon", ...(PYLIBS_LIVE ? { cartId:"python-libraries", buy:"#shop" } : { soon:1 }), price:299,
       gallery:[[MEDIA + "pylibs-cover.webp?v=2", "Python Libraries Made Easy book cover"], [MEDIA + "pylibs-numpy.webp", "NumPy sample page"], [MEDIA + "pylibs-pandas.webp", "pandas sample page"], [MEDIA + "pylibs-flask.webp", "Flask sample page"]],
       desc:"19 popular Python libraries explained step by step, with examples you can run.", more:"", pills:["19 libraries", "Runnable examples", "English edition"], more_href:"notes/python-libraries-made-easy-sample.pdf", more_label:"Free sample (PDF) →" },
     "build-with-ai-vol1": { title:"Build with AI, Vol 1: Build It", eyebrow:"E-book · by Raj · Vol 1 of 2", pill:"English", badge:BWA_LIVE ? "New" : "Coming soon", ...(BWA_LIVE ? { cartId:"bwa-vol1", buy:"#shop" } : { soon:1 }), price:599,
@@ -214,7 +216,7 @@ function productExtra(x){
       why:[["Every example was really run","The output in the book is what the code printed."],["Same steps every chapter","What it is, when to use it, install, example and a mini project."],["Two common mistakes per chapter","Each one shown with the real error message."],["Four practice questions per chapter","With answers at the end."]],
       who:["Beginners who know basic Python and want to know which library does what","B.Tech, BCA, MCA and BSc CS students building projects","Self-learners preparing for AI, data and backend jobs","Working developers moving into data science or AI","Anyone who wants a quick first example before reading long docs"],
       learn:["Arrays and fast maths with NumPy","Cleaning and analysing tables with pandas","Charts with Matplotlib","First machine-learning models with scikit-learn","Deep learning basics with PyTorch and TensorFlow","Images with OpenCV and text with NLTK","Scraping and automating the web with BeautifulSoup and Selenium","Web apps and APIs with Flask, FastAPI, Django and Streamlit, plus Airflow, PySpark, Kivy, Boto3 and LangChain"],
-      details:[["Title","Python Libraries Made Easy"],["Language","English"],["Format","PDF e-book, A4, full colour"],["Pages","64 (A4)"],["Libraries","19"],["Free sample","11 pages: NumPy, pandas, Flask"],["Status","Coming soon"]],
+      details:[["Title","Python Libraries Made Easy"],["Language","English"],["Format","PDF e-book, A4, full colour"],["Pages","64 (A4)"],["Libraries","19"],["Free sample","11 pages: NumPy, pandas, Flask"],["Status",PYLIBS_LIVE ? "Available now" : "Coming soon"]],
       chapters:[[1,"NumPy, page 5"],[2,"Pandas, page 8"],[3,"Matplotlib, page 11"],[4,"Scikit-learn, page 14"],[5,"PyTorch, page 17"],[6,"TensorFlow, page 20"],[7,"OpenCV, page 23"],[8,"NLTK, page 26"],[9,"BeautifulSoup, page 29"],[10,"Selenium, page 32"],[11,"Flask, page 35"],[12,"FastAPI, page 38"],[13,"Django, page 41"],[14,"Streamlit, page 44"],[15,"Apache Airflow, page 47"],[16,"PySpark, page 50"],[17,"Kivy, page 53"],[18,"Boto3, page 56"],[19,"LangChain, page 59"]],
       stats:[["19","libraries"],["64","pages"],["A4","full colour PDF"]],
       pages:[[MEDIA + "pylibs-numpy.webp","NumPy","A first example, with the real output beside the code"],[MEDIA + "pylibs-pandas.webp","pandas","Load a table, filter it and read the result line by line"],[MEDIA + "pylibs-flask.webp","Flask","A small web app, tested so the printed output is real"]],

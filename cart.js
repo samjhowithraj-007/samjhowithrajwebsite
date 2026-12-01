@@ -11,7 +11,8 @@
     { id: "bundle", title: "Job-Ready bundle: AI Job Search book + 5 resume builds", price: 249, cover: "/media/books/aijob-cover.webp?v=2" },
     { id: "bwa-vol1", title: "Build with AI, Vol 1: Build It (PDF, English)", price: 599, cover: "/media/books/bwa-vol1-cover.webp" },
     { id: "bwa-vol2", title: "Build with AI, Vol 2: Secure, Ship, Get Hired (PDF, English)", price: 299, cover: "/media/books/bwa-vol2-cover.webp" },
-    { id: "bwa-set", title: "Build with AI: both volumes (PDF, English)", price: 799, cover: "/media/books/bwa-vol1-cover.webp" }
+    { id: "bwa-set", title: "Build with AI: both volumes (PDF, English)", price: 799, cover: "/media/books/bwa-vol1-cover.webp" },
+    { id: "python-libraries", title: "Python Libraries Made Easy (PDF, English)", price: 299, cover: "/media/books/pylibs-cover.webp?v=2" }
   ];
   var ALIAS = { "book-en": "book" };   // the book is one Dodo product (English only)
   function norm(id) { id = String(id || ""); return ALIAS[id] || id; }
