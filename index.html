@@ -811,7 +811,7 @@ for i in range(1, 4):
   ]}]
 },
 {
-  id: "chatbot", title: "AI + Python: Build a Chai Chatbot", tag: "50 lessons · 8 parts live",
+  id: "chatbot", title: "AI + Python: Build a Chai Chatbot", tag: "50 lessons · 9 parts live",
   cover: "media/chatbot-1.jpg",
   blurb: "Build your own chatbot with Python. Start with a simple rule-based bot and grow it into a Claude-powered bot, a web app and an AI agent.",
   modules: [
@@ -935,7 +935,22 @@ bill = chai * chai_price + samosa * samosa_price
 print(f"{naam} bhai, aapka bill {bill} rupaye!")`), output:"Aapka naam? Raj\nKitni chai? 3\nKitne samosa? 2\nRaj bhai, aapka bill 60 rupaye!",
       practice:["Press Run: the Input box has your name, 3 chai and 2 samosa. Change the numbers and run again.","Add a third item: <code>vada_price = 12</code> and ask \"Kitne vada?\". Add it to the bill.","Type <code>abc</code> instead of a number and press Run. What error do you see? (Part 9 fixes it.)"],
       takeaway:"input() gives text, int() turns it into a number. Next: Part 9, what if someone types abc?" },
-    ...["The bot writes the bill","Clean up the code (def reply)"].map(soon) ]},
+    { id:"chatbot-9", title:"Bot ruk gaya? try + except", videoSoon:"Short coming soon",
+      concept:["The bot asks \"Kitni chai?\" and someone types <b>teen</b> instead of 3. The bot stops with a red error!",
+        "Why? <code>int(\"3\")</code> can make the number 3, but <code>int(\"teen\")</code> cannot. Python raises a <code>ValueError</code>.",
+        "The fix is <code>try</code> and <code>except</code>. Put the risky line inside <code>try</code>. If it fails, Python jumps to <code>except</code> and the program keeps going.",
+        "Add a <code>while True</code> loop around it, so the bot keeps asking until the answer is a real number. Then <code>break</code> leaves the loop."],
+      list:["<code>try:</code> the line that can go wrong, <code>int(input(...))</code>.","<code>except ValueError:</code> what to do when it goes wrong. Here: ask again politely.","<code>break</code> only runs when <code>try</code> worked, so the loop ends with a real number."],
+      code:PY(`while True:
+    try:
+        chai = int(input("Kitni chai? "))
+        break
+    except ValueError:
+        print("Number likho, jaise 3")
+print("Aapka bill:", chai * 10)`), output:"Kitni chai? teen\nNumber likho, jaise 3\nKitni chai? 3\nAapka bill: 30",
+      practice:["Press Run: the Input box has teen first and then 3. Watch the bot ask again.","Change the message in <code>except</code> to your own words.","Type two wrong answers in a row (for example <code>abc</code> and <code>chai</code>) before 3. Does the bot keep asking?"],
+      takeaway:"try = attempt it, except = what to do if it fails. The bot no longer crashes. Next: Part 10, clean up the code with def." },
+    ...["Clean up the code (def reply)"].map(soon) ]},
   { title: "Season 2 · Give the bot an AI brain (Claude API)", lessons:
     ["When rules aren't enough","What is an API?","Keep your secret key safe","Your first AI conversation","Give the bot a personality","AI forgets! (chat history)","The AI chat loop","Give the AI the menu (tools)","Save money and avoid errors","Season finale: the AI Chai Bot is ready!"].map(soon) },
   { title: "Season 3 · Bot superpowers", lessons:
@@ -1368,7 +1383,8 @@ const STDIN_FOR = { "python-8": "Raj\n3", "python-9": "teen", "python-10": "Masa
   "chatbot-5": "Masala chai ka MENU dikhao\nPrice kya hai bhaiya?\nmenu aur price",
   "chatbot-6": "menu\nmenu\nprice\nprice",
   "chatbot-7": "Raj\nmenu batao\nprice kya hai\nbye",
-  "chatbot-8": "Raj\n3\n2" };
+  "chatbot-8": "Raj\n3\n2",
+  "chatbot-9": "teen\n3" };
 const FILES_FOR = { "python-12": { "bill.txt": "Total: Rs 50" } };   // created only if the file is not there yet
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 const PYRUN = (() => {
