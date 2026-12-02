@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big-O in 6 trends: Samjho Sheet 01 | Tech Samjho Raj</title>
+<meta name="description" content="Big-O in simple words: O(1), O(log n), O(n), O(n log n), O(n²) and O(2ⁿ), each with an everyday example and Python code that really runs. Free one-page PDF cheat sheet.">
+<link rel="canonical" href="https://www.techsamjhoraj.com/learn/big-o-6-trends/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tech Samjho Raj">
+<meta property="og:title" content="Big-O in 6 trends: Samjho Sheet 01">
+<meta property="og:description" content="Big-O in simple words: O(1), O(log n), O(n), O(n log n), O(n²) and O(2ⁿ), each with an everyday example and Python code that really runs. Free one-page PDF cheat sheet.">
+<meta property="og:url" content="https://www.techsamjhoraj.com/learn/big-o-6-trends/">
+<meta property="og:image" content="https://www.techsamjhoraj.com/img/og-card.jpg">
+<meta property="og:image:alt" content="Tech Samjho Raj logo: Raj's drawn portrait and the words Free Python + AI lessons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050b17">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.techsamjhoraj.com/learn/big-o-6-trends/#lesson", "name": "Big-O in 6 trends: Samjho Sheet 01", "description": "Big-O in simple words: O(1), O(log n), O(n), O(n log n), O(n\u00b2) and O(2\u207f), each with an everyday example and Python code that really runs. Free one-page PDF cheat sheet.", "url": "https://www.techsamjhoraj.com/learn/big-o-6-trends/", "learningResourceType": "cheat sheet", "educationalLevel": "Beginner", "inLanguage": "en", "publisher": {"@id": "https://www.techsamjhoraj.com/#org"}, "author": {"@type": "Person", "name": "Raj"}}, {"@type": "Organization", "@id": "https://www.techsamjhoraj.com/#org", "name": "Tech Samjho Raj", "url": "https://www.techsamjhoraj.com/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techsamjhoraj.com/"}, {"@type": "ListItem", "position": 2, "name": "Big-O in 6 trends: Samjho Sheet 01", "item": "https://www.techsamjhoraj.com/learn/big-o-6-trends/"}]}</script>
+<style>:root{--bg:#050b17;--card:#0a1628;--fg:#f4f8ff;--mut:#9fb4c8;--line:#1c6f86;--gold:#25e0e6;--cy:#25e0e6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(37,224,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,224,230,.05) 1px,transparent 1px);background-size:46px 46px;color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--cy)}header,main,footer{max-width:920px;margin:0 auto;padding:0 18px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:16px;padding-bottom:14px;border-bottom:1px solid #12404f}
+header .logo{font:800 21px "Segoe UI",system-ui;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:10px}header .logo::before{content:"";width:40px;height:40px;background:url(/img/rd/botu.png) center/contain no-repeat}header .logo span{color:var(--cy)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:15px}header nav a{text-decoration:none;color:#d5e6f5;padding:6px 14px;border:1px solid transparent;border-radius:999px}header nav a:hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(37,224,230,.3)}
+main{padding-top:30px;padding-bottom:34px}h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.035em;margin:.2em 0 .4em;font-weight:800}h2{font-size:25px;margin:1.6em 0 .4em;letter-spacing:-.02em}h3{font-size:19px;margin:1.2em 0 .3em}
+p,li{color:#c8dcee}.crumb{font-size:14px;color:var(--mut)}.lead{font-size:19px;color:var(--fg)}
+.cta{display:inline-block;background:#14d3dc;color:#04101c;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;margin:8px 10px 8px 0;box-shadow:0 0 22px rgba(20,211,220,.35)}.cta.alt{background:transparent;color:var(--cy);border:2px solid var(--cy);box-shadow:none}
+pre{background:#050f1e;border:1px solid #12404f;border-radius:14px;padding:14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,Consolas,monospace;color:#b5f3ff}
+.card{background:rgba(8,20,38,.88);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin:12px 0;box-shadow:0 0 18px rgba(37,224,230,.08)}
+ul.lessons{padding-left:20px}ul.lessons li{margin:4px 0}
+details{background:rgba(8,20,38,.88);border:1.5px solid var(--line);border-radius:16px;padding:10px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid #12404f;padding-top:18px;padding-bottom:36px;font-size:14.5px;color:var(--mut)}footer a{margin-right:12px}
+.note{border-left:4px solid var(--cy);padding:6px 14px;background:rgba(8,20,38,.88);border-radius:0 12px 12px 0}ul.src li{margin:6px 0;word-break:break-word}.card h3{margin:0 0 6px}.card p{margin:4px 0}
+img{max-width:100%;height:auto;border-radius:14px}</style>
+</head>
+<body>
+<header><a class="logo" href="/"><span>Tech</span> Samjho Raj</a>
+<nav aria-label="Site"><a href="/python/">Python</a><a href="/chatbot/">Chatbot</a><a href="/agentic-ai/">AI agents</a><a href="/python-book/">Book</a><a href="https://www.dimaagdada.com/#play">Dada World</a><a href="/hinglish/">Hinglish</a><a href="/hi/">हिंदी</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Cheat Sheet Shorts › Samjho Sheet 01</p>
+<h1>Big-O in 6 trends: Samjho Sheet 01</h1>
+<p class="lead">Cheat Sheet Shorts, Samjho Sheet 01. The six Big-O trends you must know, in simple English, with code that runs. Free.</p>
+<p><a class="cta" href="/notes/samjho-sheet-01-big-o-6-trends.pdf" download>Download the free PDF (1 page)</a></p>
+<h2>The idea</h2>
+<p><b>Big-O</b> tells you how the number of steps grows when your data grows. It does not give seconds. It tells you what happens when you have 10 items, then 1,000, then a million.</p>
+<p class="note"><b>Important:</b> the app names below are <b>analogies</b> to picture how the work grows. We are not saying how any real app works inside. Names appear only as examples.</p>
+<h2>The 6 trends</h2>
+<div class="card"><h3>O(1): Open one WhatsApp chat by name</h3><p><code>chats[&quot;Mummy&quot;]</code></p><p>A dictionary finds the answer in one step, however many chats you have.</p></div>
+<div class="card"><h3>O(log n): Guess-the-number game: halve the range every time</h3><p><code>bisect_left(contacts, &quot;Ravi&quot;)</code></p><p>Each step throws away half. A sorted list of a million names needs about 20 steps.</p></div>
+<div class="card"><h3>O(n): Scroll reels one by one</h3><p><code>for r in reels</code></p><p>Every item is looked at once. Double the reels, double the work.</p></div>
+<div class="card"><h3>O(n log n): Sort restaurants by rating</h3><p><code>sorted(rest, key=...)</code></p><p>Good sorting grows a little faster than n. This is the usual cost of sorting.</p></div>
+<div class="card"><h3>O(n²): Find duplicate photos: compare every pair</h3><p><code>for i ... for j ...</code></p><p>Every item against every other. Double the photos, four times the work.</p></div>
+<div class="card"><h3>O(2ⁿ): Try every possible cricket team pick</h3><p><code>combinations(players, r)</code></p><p>Each extra item doubles the work. It gets out of hand very fast.</p></div>
+<h2>The code: bigo_trends.py</h2>
+<p>Plain Python 3, nothing to install. Save it as <code>bigo_trends.py</code> and run <code>python bigo_trends.py</code>.</p>
+<pre><code>import bisect, itertools
+chats = {&quot;Mummy&quot;: &quot;Khana kha liya?&quot;, &quot;Boss&quot;: &quot;Meeting 5 baje&quot;, &quot;Dost&quot;: &quot;Match dekha?&quot;}
+print(&quot;O(1)      &quot;, chats[&quot;Mummy&quot;])                                    # dict lookup: one step
+contacts = sorted([&quot;Aman&quot;, &quot;Neha&quot;, &quot;Ravi&quot;, &quot;Sita&quot;, &quot;Zoya&quot;])
+print(&quot;O(log n)  &quot;, bisect.bisect_left(contacts, &quot;Ravi&quot;))               # halving search
+reels = [&quot;reel1&quot;, &quot;reel2&quot;, &quot;reel3&quot;, &quot;reel4&quot;]
+print(&quot;O(n)      &quot;, sum(1 for r in reels))                              # each once
+rest = [(&quot;Dosa Hut&quot;, 4.1), (&quot;Biryani Bros&quot;, 4.6), (&quot;Chai Point&quot;, 3.9)]
+print(&quot;O(n log n)&quot;, [n for n, r in sorted(rest, key=lambda x: -x[1])])  # sort by rating
+photos = [&quot;a.jpg&quot;, &quot;b.jpg&quot;, &quot;a.jpg&quot;, &quot;c.jpg&quot;]
+print(&quot;O(n^2)    &quot;, [(i, j) for i in range(4) for j in range(i + 1, 4) if photos[i] == photos[j]])  # every pair
+players = [&quot;Rohit&quot;, &quot;Virat&quot;, &quot;Bumrah&quot;]
+print(&quot;O(2^n)    &quot;, len([c for r in range(4) for c in itertools.combinations(players, r)]))  # all picks</code></pre>
+<p>Output (really run on 2 Dec 2026):</p>
+<pre>O(1)       Khana kha liya?
+O(log n)   2
+O(n)       4
+O(n log n) [&#x27;Biryani Bros&#x27;, &#x27;Dosa Hut&#x27;, &#x27;Chai Point&#x27;]
+O(n^2)     [(0, 2)]
+O(2^n)     8</pre>
+<p>The <code>2</code> in the O(log n) line is the position where "Ravi" would go in the sorted list. The <code>8</code> in the last line is 2³: three players have 8 possible picks, including the empty pick and all three.</p>
+<h2>Remember</h2>
+<p>O(1) and O(log n) stay calm as data grows. O(n) and O(n log n) are normal. O(n²) hurts on big data. O(2ⁿ) is only for very small inputs.</p>
+<h2>Sources</h2>
+<ul class="src"><li>Python wiki, TimeComplexity (dict get O(1) on average, list sort O(n log n), iteration O(n)): <a href="https://wiki.python.org/moin/TimeComplexity" rel="noopener">wiki.python.org/moin/TimeComplexity</a></li><li>Python docs, <code>bisect</code> (bisection algorithm): <a href="https://docs.python.org/3/library/bisect.html" rel="noopener">docs.python.org/3/library/bisect.html</a></li><li>Pairs in a nested loop = n(n-1)/2, and the subsets of n items = 2ⁿ (basic counting, checked by running the code above).</li></ul>
+<p>Big-O is a teaching idea here: it shows how the step count grows with n, not exact timings. All code and the PDF are our own.</p>
+</main>
+<footer><p>© 2026 Tech Samjho Raj · Free Python and AI lessons · No tracking, no cookies</p>
+<p><a href="/#terms">Terms</a><a href="/#refund">Refunds</a><a href="/#shipping">Shipping and delivery</a><a href="/#contact">Contact</a><a href="/#privacy">Privacy</a></p>
+<p><a href="https://www.youtube.com/@SamjhowithRaj">YouTube</a><a href="https://whatsapp.com/channel/0029VbDWZ7lEawdpgGPw5t0y">WhatsApp</a><a href="https://t.me/techsamjhoraj">Telegram</a></p></footer>
+</body>
+</html>
