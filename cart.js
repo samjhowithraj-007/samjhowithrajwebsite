@@ -78,10 +78,10 @@
         a.map(function (id) { var i = info(id); return "<div class='row'>" + (i.cover ? "<img src='" + esc(i.cover) + "' alt='' width='64' height='64'>" : "<span></span>") + "<div><div class='tt'>" + esc(i.title) + (i.ext ? " <small>(Gumroad)</small>" : "") + "</div><button type='button' class='rm' data-rm='" + id + "'>Remove</button></div><div class='pr'>Rs " + i.price + (i.was ? "<s>Rs " + i.was + "</s>" : "") + "</div></div>"; }).join("") + "</div>" +
         sugg() + "<div class='sum'>" + (sv ? "<div class='ln sv'><span>Savings</span><span>-Rs " + sv + "</span></div>" : "") + (extItems().length ? "<div class='ln'><span>Paid on Gumroad (separate checkout)</span><span>Rs " + extTotal() + "</span></div>" : "") + (dodoItems().length ? "<div class='ln big'><span>" + (extItems().length ? "Estimated total (Dodo, this site)" : "Estimated total") + "</span><span>Rs " + total() + "</span></div>" : "") +
         (extItems().length ? "<p class='note'>Items marked Gumroad open their own secure checkout in a new tab.</p>" : "") + (dodoItems().length ? "<p class='note'>Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.</p>" : "") +
-        "<button type='button' class='go' data-go>Check out</button>" + (dodoItems().length ? "<p class='pay' aria-label='Payment methods shown on the secure page'><svg viewBox='0 0 24 24' width='26' height='26' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='3' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M2 10h20' stroke='currentColor' stroke-width='1.8'/><rect x='5' y='13.5' width='6' height='2' rx='1' fill='currentColor'/></svg><svg viewBox='0 0 24 24' width='24' height='24' aria-hidden='true'><rect x='5' y='10' width='14' height='10' rx='2.5' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M8 10V7.5a4 4 0 0 1 8 0V10' fill='none' stroke='currentColor' stroke-width='1.8'/></svg><span>Cards and other methods on the secure page</span></p><p class='trust'>Secure payment by Dodo Payments</p>" : "<p class='trust'>Secure checkout on Gumroad</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
+        "<button type='button' class='go' data-go>" + (user() ? "Check out" : "Log in to check out") + "</button>" + (dodoItems().length ? "<p class='pay' aria-label='Payment methods shown on the secure page'><svg viewBox='0 0 24 24' width='26' height='26' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='3' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M2 10h20' stroke='currentColor' stroke-width='1.8'/><rect x='5' y='13.5' width='6' height='2' rx='1' fill='currentColor'/></svg><svg viewBox='0 0 24 24' width='24' height='24' aria-hidden='true'><rect x='5' y='10' width='14' height='10' rx='2.5' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M8 10V7.5a4 4 0 0 1 8 0V10' fill='none' stroke='currentColor' stroke-width='1.8'/></svg><span>Cards and other methods on the secure page</span></p><p class='trust'>Secure payment by Dodo Payments</p>" : "<p class='trust'>Secure checkout on Gumroad</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
         : "<div class='empty'><p>Your cart is empty.</p></div>");
     p.onclick = function (e) {
-      var t = e.target; if (t.hasAttribute("data-close")) close(); var r = t.getAttribute("data-rm"); if (r) remove(r); if (t.hasAttribute("data-go")) review(); var sgid = t.getAttribute("data-sg"); if (sgid) add(sgid);
+      var t = e.target; if (t.hasAttribute("data-close")) close(); var r = t.getAttribute("data-rm"); if (r) remove(r); if (t.hasAttribute("data-go")) { if (user()) review(); else goLogin(); } var sgid = t.getAttribute("data-sg"); if (sgid) add(sgid);
     };
   }
   function badge() { var n = items().length; [].forEach.call(document.querySelectorAll("[data-cart-count]"), function (el) { el.textContent = n ? String(n) : ""; el.setAttribute("data-n", String(n)); if (!/tsr-cart-badge/.test(el.className)) el.className += " tsr-cart-badge"; }); }
@@ -160,6 +160,14 @@
     co.classList.add("on");
   }
 
+  // Logged out: say why, go to the login page on the same page, and come back to the cart afterwards (Raj, 4 Dec 2026).
+  function goLogin() {
+    try { if (co) co.classList.remove("on"); } catch (e) {}
+    try { sessionStorage.setItem("rd-login-why", "checkout"); sessionStorage.setItem("rd-after-login", "cart"); sessionStorage.setItem("rd-return", location.hash && !/^#(login|signup)/.test(location.hash) ? location.hash : "#shop"); } catch (e) {}
+    close();
+    var ok = true; try { ok = window.dispatchEvent(new CustomEvent("cart:login", { cancelable: true })); } catch (e) {}
+    if (ok) location.hash = "#login";
+  }
   var NAUKRI_IDS = ["resume-pack", "book", "bundle"];
   function returnFor(ids) { for (var i = 0; i < ids.length; i++) if (NAUKRI_IDS.indexOf(ids[i]) >= 0) return "https://www.techsamjhoraj.com/naukri-saathi/"; return "https://www.techsamjhoraj.com/#thanks"; }
   function checkout(opts) {
@@ -167,14 +175,7 @@
     var ex = extItems(), a = dodoItems();
     if (ex.length) { ex.forEach(function (id) { try { window.open(info(id).ext, "_blank", "noopener"); } catch (e) {} }); if (!a.length) { ex.forEach(remove); return Promise.resolve(true); } ex.forEach(remove); }
     var u = user();
-    if (!u) {   // log in first, so the key email is a verified one
-      var ok = true; try { ok = window.dispatchEvent(new CustomEvent("cart:login", { cancelable: true })); } catch (e) {}
-      try { if (co) co.classList.remove("on"); } catch (e) {}   // the review overlay must not stay on top of the login page
-      try { sessionStorage.setItem("rd-return", location.hash || "#shop"); } catch (e) {}
-      close();
-      if (ok) location.hash = "#login";
-      return Promise.resolve(false);
-    }
+    if (!u) { goLogin(); return Promise.resolve(false); }   // log in first, so the key email is a verified one
     var btn = box && box.querySelector("[data-go]"); if (btn) { btn.disabled = true; btn.textContent = "Opening payment..."; }
     return fetch(WORKER, { method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || returnFor(a) }) })
@@ -189,7 +190,7 @@
       });
   }
 
-  window.Cart = { worker: WORKER, review: review, buy: function (id) { if (!add(id)) return false; review(); return true; }, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
+  window.Cart = { goLogin: goLogin, worker: WORKER, review: review, buy: function (id) { if (!add(id)) return false; review(); return true; }, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
   document.addEventListener("DOMContentLoaded", function () { badge(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) fire(); });
   badge();

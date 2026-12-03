@@ -45,7 +45,8 @@ async function sb(path, body){
  const r = await fetch(AUTH.supabaseUrl + "/auth/v1/" + path, { method: "POST", headers: { "Content-Type": "application/json", apikey: AUTH.anonKey }, body: JSON.stringify(body) });
  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.msg || j.error_description || "Something went wrong. Please try again."); return j;
 }
-function finish(profile){ set(K_USER, Object.assign({}, user() || {}, profile)); render(); let back = ""; try { back = sessionStorage.getItem("rd-return") || ""; sessionStorage.removeItem("rd-return"); } catch (e) {} if (back === "/naukri-saathi/") { location.href = back; return; } location.hash = "#my-learning"; }
+function finish(profile){ set(K_USER, Object.assign({}, user() || {}, profile)); render(); let back = "", after = ""; try { back = sessionStorage.getItem("rd-return") || ""; after = sessionStorage.getItem("rd-after-login") || ""; sessionStorage.removeItem("rd-return"); sessionStorage.removeItem("rd-after-login"); sessionStorage.removeItem("rd-login-why"); } catch (e) {} if (back === "/naukri-saathi/") { location.href = back; return; } location.hash = /^#[\w\/-]+$/.test(back) && !/^#(login|signup)$/.test(back) ? back : "#my-learning"; if (after === "cart") setTimeout(() => { try { window.Cart && Cart.open(); } catch (e) {} }, 700); }
+const whyBanner = () => { let w = ""; try { w = sessionStorage.getItem("rd-login-why") || ""; } catch (e) {} return w === "checkout" ? `<p class="lg-why" role="status"><b>Log in or create your account to check out.</b> Your cart is saved.</p>` : ""; };
 function loginPage(app, mode){
  const u = user(), signup = mode === "signup";
  const ints = '<fieldset class="rd-fs"><legend>What do you want to learn?</legend><div class="rd-ints"><label><input type="checkbox" name="int" value="ai"><span>AI & ML</span></label><label><input type="checkbox" name="int" value="data"><span>Data & cloud</span></label><label><input type="checkbox" name="int" value="code"><span>Code</span></label><label><input type="checkbox" name="int" value="tools"><span>Dev tools</span></label></div></fieldset><label>I am a <select id="lg-goal"><option value="student">Student</option><option value="pro">Working professional</option><option value="switch">Career switcher</option><option value="curious">Just curious</option></select></label>';
@@ -53,10 +54,10 @@ function loginPage(app, mode){
  function step1(){
   const who = u && !signup ? `<span class="rd-av big">${esc(initials(u.name))}</span><h3>Welcome back, ${esc(u.name.split(" ")[0])}</h3>` : "";
   if (!signup) {
-   app.querySelector(".lg-form").innerHTML = `<h1 class="lg-h">Sign in</h1><p class="lg-sub">${live() ? "Enter your email and we'll send you a verification code" : "Enter your email to continue. Your progress is saved in this browser."}</p>
+   app.querySelector(".lg-form").innerHTML = `${whyBanner()}<h1 class="lg-h">Sign in</h1><p class="lg-sub">${live() ? "Enter your email and we'll send you a verification code" : "Enter your email to continue. Your progress is saved in this browser."}</p>
    <form id="lg-f" class="lg-compact"><div class="lg-eml"><label for="lg-e">Email</label><input id="lg-e" type="email" required maxlength="80" autocomplete="email" placeholder="you@example.com" value="${esc(u && u.email || "")}"><button class="lg-go" type="submit" aria-label="Continue"><span aria-hidden="true">&rarr;</span></button></div>
-   <p class="lg-terms">By continuing, you agree to our <a href="#terms">Terms of service</a>.</p><p id="lg-err" class="lg-err" role="alert"></p></form><p class="lg-priv"><a href="#privacy">Privacy policy</a></p>`;
-  } else app.querySelector(".lg-form").innerHTML = `<h1>Sign up and start learning</h1>${who}
+   <p class="lg-terms">By continuing, you agree to our <a href="#terms">Terms of service</a>.</p><p id="lg-err" class="lg-err" role="alert"></p></form><p class="lg-priv"><a href="#privacy">Privacy policy</a></p>${whyBanner() ? `<p class="lg-sub" style="margin-top:10px">New here? Enter your email and we will create your account.</p>` : ""}`;
+  } else app.querySelector(".lg-form").innerHTML = `${whyBanner()}<h1>Sign up and start learning</h1>${who}
    <form id="lg-f"><label>${signup ? "Your name" : ""}${signup ? '<input id="lg-n" required maxlength="40" autocomplete="name" placeholder="Your name">' : ""}</label>
    <label>Email<input id="lg-e" type="email" required maxlength="80" autocomplete="email" placeholder="you@example.com" value="${esc(u && u.email || "")}"></label>
    ${signup || !u ? ints : ""}<button class="lg-btn" type="submit">Continue</button><p class="lg-note">${live() ? "We'll email you a 6-digit code for a secure, passwordless log-in. No password to remember." : "Your profile and progress are saved in this browser. No password needed."}</p><p class="lg-alt">${signup ? 'Already have an account? <a href="#login">Log in</a>' : 'New here? <a href="#signup">Sign up</a>'}</p><p class="lg-err" id="lg-err" role="alert"></p></form>`;
@@ -96,7 +97,7 @@ function render(){
 }
 document.addEventListener("click", e => {
  const act = e.target.closest("[data-act]");
- if (act) { const k = act.dataset.act; if (k === "login" || k === "signup") { location.hash = "#" + k; } if (k === "settings") open(); if (k === "out") { try { localStorage.removeItem(K_USER); } catch (x) {} render(); if (location.hash === "#my-learning") route(); } }
+ if (act) { const k = act.dataset.act; if (k === "login" || k === "signup") { try { sessionStorage.removeItem("rd-login-why"); sessionStorage.removeItem("rd-after-login"); } catch (x) {} location.hash = "#" + k; } if (k === "settings") open(); if (k === "out") { try { localStorage.removeItem(K_USER); } catch (x) {} render(); if (location.hash === "#my-learning") route(); } }
  const av = e.target.closest(".rd-av:not(.big), .rd-aic"); const m = document.querySelector(".rd-am");
  if (av && m) { const o = m.classList.toggle("open"); av.setAttribute("aria-expanded", o); e.stopPropagation(); return; }
  if (m && !e.target.closest(".rd-am")) m.classList.remove("open");

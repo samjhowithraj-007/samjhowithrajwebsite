@@ -245,3 +245,4 @@ pre code,pre.rl-code code,.rl-code code,.rt-out code{background:none!important;p
 /* phones: keep the logo whole and hint that the menu scrolls (4 Dec 2026) */
 @media(max-width:430px){header #install{display:none}header .brand{flex:0 0 auto}header .bar-right{gap:6px;min-width:0}}
 @media(max-width:760px){header nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88
+.lg-why{background:#fff4d6;color:#7a4a00;border:1.5px solid #f5c04a;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15.5px;line-height:1.45}.lg-why b{display:block}
