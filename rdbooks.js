@@ -432,6 +432,39 @@ if (CART_LIVE) addEventListener("DOMContentLoaded", () => {   // header cart but
   const b = document.createElement("button"); b.id = "bk-cartbtn"; b.type = "button"; b.className = "kbtn"; b.setAttribute("aria-label", "Open cart");
   b.innerHTML = '🛒 <span data-cart-count></span>'; b.addEventListener("click", () => Cart.open()); k.after(b);
 });
-window.RDBOOKS = { shop, aiPage, sticky, productPage, recommend, cartSlugs, productData };
+/* My Books (3 Dec 2026): purchases of the logged-in email, from the Worker (action "purchases", verified with the Supabase token). Nothing is shown that the Worker does not return. */
+const MB_SLUG = { "bwa-vol1":"build-with-ai-vol1", "bwa-vol2":"build-with-ai-vol2", "bwa-set":"build-with-ai-vol1", "python-libraries":"python-libraries", "python-chai":"python-with-chai", "book":"ai-job-search", "bundle":"ai-job-search" };
+const MB_MOCK = [{ payment_id:"pay_MOCK0001", cart_id:"bwa-vol1", title:"Build with AI, Vol 1: Build It", date:"2026-12-03T14:12:00Z", status:"succeeded", license_key:"MOCK-ABCD-1234-EFGH", download_url:"#my-books" }];
+function myBooks(app){
+  const u = (() => { try { return JSON.parse(localStorage.getItem("rd-user") || "null"); } catch (e) { return null; } })(), tok = rvSession();
+  document.title = "My Books · Tech Samjho Raj";
+  const wrap = h => { app.innerHTML = `<div class="mb"><p><a class="bk-link" href="#shop">← All books</a></p><h1>My Books</h1>${h}</div>`; };
+  if (!u || !tok) {
+    wrap(`<div class="mb-card"><h2>Log in to see your books</h2><p>Your purchases are linked to your login email. Log in with the 6-digit code we email you.</p><button class="bk-btn buy" type="button" id="mb-login">Log in</button></div>`);
+    app.querySelector("#mb-login").addEventListener("click", () => { try { sessionStorage.setItem("rd-return", "#my-books"); } catch (e) {} location.hash = "#login"; });
+    return;
+  }
+  wrap(`<div class="mb-card"><p>Loading your books…</p></div>`);
+  let mock = false; try { mock = !!localStorage.getItem("rd-mock-books"); } catch (e) {}
+  const worker = (window.Cart && Cart.worker) || "https://naukri-saathi.techsamjhoraj.workers.dev";
+  const load = mock ? Promise.resolve({ email:u.email, purchases:MB_MOCK }) : fetch(worker, { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify({ action:"purchases", token:tok }) }).then(r => { if (!r.ok) throw new Error("x" + r.status); return r.json(); });
+  load.then(d => {
+    const list = Array.isArray(d && d.purchases) ? d.purchases : [], em = (d && d.email) || u.email;
+    const banner = mock ? `<p class="mb-test">TEST DATA: this is a local preview with sample purchases. It is not your real purchase list.</p>` : "";
+    if (!list.length) { wrap(`${banner}<div class="mb-card"><h2>No books on this email yet</h2><p>Logged in as <b>${esc(em)}</b>. Bought with another email? Write to <a href="mailto:samjhowithraj@gmail.com?subject=My%20books">samjhowithraj@gmail.com</a> with that email and we will help.</p><a class="bk-btn" href="#shop">Browse books</a></div>`); return; }
+    const cards = list.map(x => {
+      const i = (window.Cart && Cart.info && Cart.info(x.cart_id)) || {}, title = x.title || i.title || x.cart_id, slug = MB_SLUG[x.cart_id] || "", when = x.date ? new Date(x.date).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }) : "";
+      const ok = /succe|paid|complet/i.test(x.status || "");
+      return `<article class="mb-card mb-book">${i.cover ? `<img src="${esc(i.cover)}" alt="" width="84" height="110">` : ""}<div class="mb-main"><h2>${esc(title)}</h2><p class="mb-meta">${when ? "Bought " + esc(when) + " · " : ""}<span class="mb-st${ok ? " ok" : ""}">${esc(ok ? "Paid" : (x.status || "Status unknown"))}</span></p>
+        <div class="mb-btns">${x.download_url ? `<a class="bk-btn buy" href="${esc(x.download_url)}" rel="noopener">Download</a>` : ""}${slug ? `<a class="bk-btn" href="#p/${esc(slug)}">Book page and labs</a>` : ""}</div>
+        ${x.download_url ? "" : `<p class="mb-note">Your download link is in the email from Dodo Payments, sent to ${esc(em)} (check Spam too).</p>`}
+        ${x.license_key ? `<p class="mb-key">Licence code: <b>${esc(x.license_key)}</b> <button type="button" class="bk-btn" data-mb-copy="${esc(x.license_key)}">Copy</button></p>` : ""}
+        <details class="mb-labs"><summary>How to get the labs</summary><p>The free sample labs open in Google Colab from the book page. The book explains how to run the rest of the labs. If something is missing, write to us.</p></details></div></article>`;
+    }).join("");
+    wrap(`${banner}<p class="mb-who">Logged in as <b>${esc(em)}</b>. Only purchases made with this email are shown.</p>${cards}<p class="mb-note">Missing a book? Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20books">Contact us</a>.</p>`);
+  }).catch(() => wrap(`<div class="mb-card"><h2>Could not load your books right now</h2><p>Dodo Payments emailed your receipt and download link to <b>${esc(u.email)}</b> when you paid (check Spam too). Please try again in a few minutes, or <a href="mailto:samjhowithraj@gmail.com?subject=My%20books">write to us</a>.</p></div>`));
+}
+document.addEventListener("click", e => { const c = e.target.closest("[data-mb-copy]"); if (!c) return; const v = c.dataset.mbCopy; const ok = () => { c.textContent = "Copied"; setTimeout(() => { c.textContent = "Copy"; }, 1500); }; try { navigator.clipboard.writeText(v).then(ok, () => { c.textContent = "Select and copy"; }); } catch (x) { c.textContent = "Select and copy"; } });
+window.RDBOOKS = { shop, aiPage, sticky, productPage, recommend, cartSlugs, productData, myBooks };
 })();
-if (["#shop", "#book", "#ai-job-search"].indexOf(location.hash) >= 0 || location.hash.indexOf("#p/") === 0) window.dispatchEvent(new HashChangeEvent("hashchange"));
+if (["#shop", "#book", "#ai-job-search", "#my-books"].indexOf(location.hash) >= 0 || location.hash.indexOf("#p/") === 0) window.dispatchEvent(new HashChangeEvent("hashchange"));

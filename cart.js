@@ -109,8 +109,10 @@
   var dodoLoad, dodoInit, dodoMode;
   var RETURN_URL = "";
   function money(v, cur) { try { if (typeof v !== "number") return ""; return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "INR" }).format(v / 100); } catch (e) { return ""; } }
+  var INLINE_CHECKOUT = false;   // the in-page Dodo frame was never test-bought, so use the full-page checkout, which reliably returns to the return URL with payment_id and status
   function openOverlay(url, returnUrl) {
     RETURN_URL = returnUrl || RETURN_URL;
+    if (!INLINE_CHECKOUT) { location.href = url; return true; }
     var mode = /^https:\/\/test\./.test(url) ? "test" : "live";
     function paint() {
       ensureCo();
@@ -154,10 +156,12 @@
       "<div class='os'><h3>Order summary &bull; " + a.length + (a.length === 1 ? " item" : " items") + "</h3><div class='thumbs'><div>" + a.map(function (id) { var i = info(id); return i.cover ? "<img src='" + esc(i.cover) + "' alt=''>" : ""; }).join("") + "</div><b>Rs " + (dd ? total() : extTotal()) + "</b></div>" + (ex ? "<p class='fine' style='text-align:left'>" + (dd ? "Plus Rs " + extTotal() + " on Gumroad (separate checkout). " : "") + "Gumroad shows the final price, taxes included, on its own page." + "</p>" : "") + "</div>" +
       "<div class='cp'><i>%</i><div><b>Have a coupon code?</b><span>Enter it on the next secure payment page.</span></div></div>" +
       "<div class='bar'>RUN THE CODE LIVE &middot; free sample labs open in Google Colab</div>" +
-      "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='/#terms'>Terms</a> and <a href='/#refund'>Refund policy</a>." + (dd ? " Payment is handled by Dodo Payments." : "") + "</p></div></div>";
+      "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='/#terms'>Terms</a> and <a href='/#refund'>Refund policy</a>." + (dd ? " Payment is handled by Dodo Payments." : "") + "</p><p class='fine'>After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).</p></div></div>";
     co.classList.add("on");
   }
 
+  var NAUKRI_IDS = ["resume-pack", "book", "bundle"];
+  function returnFor(ids) { for (var i = 0; i < ids.length; i++) if (NAUKRI_IDS.indexOf(ids[i]) >= 0) return "https://www.techsamjhoraj.com/naukri-saathi/"; return "https://www.techsamjhoraj.com/#thanks"; }
   function checkout(opts) {
     opts = opts || {}; var all = items(); if (!all.length) { msg("Your cart is empty."); return Promise.resolve(false); }
     var ex = extItems(), a = dodoItems();
@@ -173,10 +177,10 @@
     }
     var btn = box && box.querySelector("[data-go]"); if (btn) { btn.disabled = true; btn.textContent = "Opening payment..."; }
     return fetch(WORKER, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || "https://www.techsamjhoraj.com/naukri-saathi/" }) })
+      body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || returnFor(a) }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} openOverlay(x.d.checkout_url, opts.return_url || "https://www.techsamjhoraj.com/naukri-saathi/"); return true; }
+        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} openOverlay(x.d.checkout_url, opts.return_url || returnFor(a)); return true; }
         throw new Error(x.d && x.d.error || "failed");
       }).catch(function (e) {
         if (btn) { btn.disabled = false; btn.textContent = "Checkout"; }
@@ -185,7 +189,7 @@
       });
   }
 
-  window.Cart = { review: review, buy: function (id) { if (!add(id)) return false; review(); return true; }, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
+  window.Cart = { worker: WORKER, review: review, buy: function (id) { if (!add(id)) return false; review(); return true; }, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
   document.addEventListener("DOMContentLoaded", function () { badge(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) fire(); });
   badge();

@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;text=TechSamjoR&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal15"><link rel="stylesheet" href="rdbooks.css?v=44"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=4"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=22"></script><script defer src="rdbooks.js?v=69"></script>
+<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal15"><link rel="stylesheet" href="rdbooks.css?v=45"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=5"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=25"></script><script defer src="rdbooks.js?v=70"></script>
 <script>try{if(localStorage.getItem("swr-theme")!=="dark")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="img/botu-apple-180.png">
@@ -1753,7 +1753,26 @@ document.addEventListener("submit", async e => {
     f.outerHTML = `<p class="ok">${wf ? "Thank you! Raj will reply by email within a few days." : "You're on the list! Check your email and click the confirm link (look in Promotions and Spam too)."}</p>`; }
   catch (err) { btn.disabled = false; btn.textContent = label; note.textContent = "Couldn't connect. Check your internet and try again."; }
 });
+function thanksPage(){
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let em = ""; try { const u = JSON.parse(localStorage.getItem("rd-user") || "null"); em = (u && u.email) || ""; } catch (e) {}
+  const h = location.hash || "", p = new URLSearchParams(location.search + (h.indexOf("?") > 0 ? "&" + h.slice(h.indexOf("?") + 1) : ""));
+  const st = (p.get("status") || "").toLowerCase(), pid = p.get("payment_id") || "", key = p.get("license_key") || "";
+  const ok = /succe|paid|complet/.test(st) && !/fail|cancel|error/.test(st), bad = !!st && !ok;
+  if (ok) setTimeout(() => { try { window.Cart && Cart.clear(); } catch (e) {} }, 1500);
+  const e = em ? `<b>${esc(em)}</b>` : "the email you used at checkout";
+  const head = ok ? "Payment received" : bad ? "Payment not completed" : "Thank you";
+  const lead = ok ? "Thank you! Your payment went through." : bad ? `Dodo Payments reports that this payment was not completed (status: ${esc(st)}). Check your bank or card app. If money was taken, email us the reference below.` : "If your payment went through, your book is on its way.";
+  return `<main class="wrap"><section class="card" style="max-width:640px;margin:32px auto;padding:24px"><h1 style="margin-top:0">${head}</h1>
+  <p>${lead}</p>
+  ${bad ? "" : `<ol><li>Dodo Payments emails your receipt and the download link to ${e}.</li><li>Check your inbox, and also Spam and Promotions. It usually arrives in a few minutes.</li><li>Open the email and tap <b>Download</b>. The book is a PDF.</li></ol>`}
+  ${key ? `<p>Your licence key: <b style="user-select:all">${esc(key)}</b></p>` : ""}
+  ${pid ? `<p style="color:#555b7a">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}
+  <p>Did not get the email after 15 minutes? Write to <a href="mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent("My book download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you used to pay${pid ? " and the payment reference above" : ""}, and we will send it to you.</p>
+  <p><a class="btn" href="#my-books">Open My Books</a> <a class="btn" href="#shop">Back to books</a></p></section></main>`;
+}
 function render(){
+  if (/[?&]payment_id=/.test(location.search) && !/^#thanks/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search + "#thanks"); } catch (e) {} }   // Dodo adds payment_id to the return URL; show the thank-you page
   const h = (location.hash || "#classroom").slice(1);
   const [c, l] = find(h);
   let tab = "classroom";
@@ -1774,6 +1793,8 @@ function render(){
   else if (h === "upcoming") { app.innerHTML = upcoming(); tab = h; }
   else if (h === "community") { app.innerHTML = community(); tab = h; }
   else if (h === "about") { app.innerHTML = about(); tab = h; }
+  else if (h === "my-books" && window.RDBOOKS) { RDBOOKS.myBooks(app); tab = "shop"; window.scrollTo(0, 0); }
+  else if (/^thanks/.test(h)) { app.innerHTML = thanksPage(); tab = "shop"; document.title = "Thank you · Tech Samjho Raj"; window.scrollTo(0, 0); }
   else if (h === "privacy") { app.innerHTML = privacy(); tab = h; }
   else if (h === "terms") { app.innerHTML = terms(); tab = h; }
   else if (h === "refund") { app.innerHTML = refund(); tab = h; }
@@ -1801,7 +1822,7 @@ app.addEventListener("click", e => {
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 render();
 // deferred scripts (login, books) are not loaded when render() first runs: draw those pages again once they are
-addEventListener("load", () => { if (/^#(login|signup|my-learning|account)/.test(location.hash) && window.RDAUTH) render(); });
+addEventListener("load", () => { if (/^#(login|signup|my-learning|account|my-books)/.test(location.hash) && (window.RDAUTH || window.RDBOOKS)) render(); });
 // ---------- hero terminal: the Chai Bot from AI + Python, typing in a loop (static for reduced motion) ----------
 const TERM_SCRIPT = [["p", "$ python chai_bot.py"], ["b", "☕ Chai Bot: Namaste! Kya lenge? (menu / order / bill)"], ["u", "> menu"],
   ["b", "☕ Masala ₹20 · Adrak ₹15 · Elaichi ₹25 · Tulsi ₹30"], ["u", "> order masala"], ["b", "☕ Masala chai, coming up!"],
