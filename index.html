@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;text=TechSamjoR&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal16"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=5"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=26"></script><script defer src="rdbooks.js?v=77"></script>
+<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal16"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=6"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=26"></script><script defer src="rdbooks.js?v=78"></script>
 <script>try{if(localStorage.getItem("swr-theme")!=="dark")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="img/botu-apple-180.png">
@@ -1774,7 +1774,7 @@ function thanksPage(){
   <div id="th-books"></div>
   ${pid ? `<p style="color:#555b7a">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}
   <p>Did not get the email after 15 minutes? Write to <a href="mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent("My book download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you used to pay${pid ? " and the payment reference above" : ""}, and we will send it to you.</p>
-  <p><a class="btn" href="#my-books">Open My Books</a> <a class="btn" href="#shop">Back to books</a></p></section></main>`;
+  <p><a class="btn" href="#my-products">Open My Products</a> <a class="btn" href="#shop">Back to books</a></p></section></main>`;
 }
 function render(){
   if (/[?&]payment_id=/.test(location.search) && !location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#thanks"); } catch (e) {} }   // Dodo adds payment_id to the return URL; show the thank-you page
@@ -1798,7 +1798,7 @@ function render(){
   else if (h === "upcoming") { app.innerHTML = upcoming(); tab = h; }
   else if (h === "community") { app.innerHTML = community(); tab = h; }
   else if (h === "about") { app.innerHTML = about(); tab = h; }
-  else if (h === "my-books" && window.RDBOOKS) { RDBOOKS.myBooks(app); tab = "shop"; window.scrollTo(0, 0); }
+  else if ((h === "my-products" || h === "my-books") && window.RDBOOKS) { RDBOOKS.myBooks(app); tab = "shop"; window.scrollTo(0, 0); }
   else if (/^thanks/.test(h)) { app.innerHTML = thanksPage(); tab = "shop"; document.title = "Thank you · Tech Samjho Raj"; window.scrollTo(0, 0); }
   else if (h === "privacy") { app.innerHTML = privacy(); tab = h; }
   else if (h === "terms") { app.innerHTML = terms(); tab = h; }
@@ -1827,7 +1827,7 @@ app.addEventListener("click", e => {
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 render();
 // deferred scripts (login, books) are not loaded when render() first runs: draw those pages again once they are
-addEventListener("load", () => { if (/^#(login|signup|my-learning|account|my-books)/.test(location.hash) && (window.RDAUTH || window.RDBOOKS)) render(); });
+addEventListener("load", () => { if (/^#(login|signup|my-learning|account|my-books|my-products)/.test(location.hash) && (window.RDAUTH || window.RDBOOKS)) render(); });
 // ---------- hero terminal: the Chai Bot from AI + Python, typing in a loop (static for reduced motion) ----------
 const TERM_SCRIPT = [["p", "$ python chai_bot.py"], ["b", "☕ Chai Bot: Namaste! Kya lenge? (menu / order / bill)"], ["u", "> menu"],
   ["b", "☕ Masala ₹20 · Adrak ₹15 · Elaichi ₹25 · Tulsi ₹30"], ["u", "> order masala"], ["b", "☕ Masala chai, coming up!"],
