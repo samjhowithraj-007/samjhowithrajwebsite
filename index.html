@@ -1773,7 +1773,7 @@ function thanksPage(){
   <p id="th-items"></p>
   <div id="th-books"></div>
   ${pid ? `<p style="color:#555b7a">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}
-  <p>Did not get the email after 15 minutes? Write to <a href="mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent("My book download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you used to pay${pid ? " and the payment reference above" : ""}, and we will send it to you.</p>
+  <p><b>No email in 10 minutes?</b> Contact us at <a href="mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent("My book download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you used to pay${pid ? " and the payment reference above" : ""}, and we will send it to you.</p>
   <p><a class="btn" href="#my-products">Open My Products</a> <a class="btn" href="#shop">Back to books</a></p></section></main>`;
 }
 function render(){
