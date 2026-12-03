@@ -327,3 +327,5 @@ body:has(.bk) > header,body:has(.bk) header{position:static!important}
 @media(max-width:520px){.mb-book{flex-direction:column}.mb-book img{width:72px;height:auto}}
 
 .mb.mb-emb{padding:0;margin-top:8px}.mb.mb-emb h2:first-child{font-size:20px;margin:.4em 0}
+
+.mb-rd{position:fixed;inset:0;z-index:100002;background:#2b2f3a;display:flex;flex-direction:column}.mb-rd-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#14172b;color:#fff}.mb-rd-t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mb-rd-ctl{display:flex;align-items:center;gap:6px;flex:none}.mb-rd-ctl button{min-width:38px;height:38px;border:0;border-radius:10px;background:#3a3f55;color:#fff;font-size:20px;cursor:pointer}.mb-rd-n{font-size:14px;min-width:64px;text-align:center}.mb-rd-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px;text-align:center}.mb-rd-pg{margin:0 auto 10px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}.mb-rd-pg canvas{display:block}.mb-rd-msg{color:#fff;margin-top:40px}
