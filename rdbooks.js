@@ -309,15 +309,15 @@ document.addEventListener("click", e => {
   document.body.appendChild(d);
   let rate = 0; const labs = ["Select rating", "Poor", "Fair", "Good", "Very good", "Excellent"];
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".rv-x") || ev.target.id === "rv-c") { d.remove(); return; } const st = ev.target.closest("[data-s]"); if (st) { rate = +st.dataset.s; d.querySelectorAll("[data-s]").forEach(b => { const on = +b.dataset.s <= rate; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(+b.dataset.s === rate)); }); d.querySelector("#rv-sl").textContent = labs[rate]; return; } if (ev.target.id !== "rv-send") return;
-    const val = id => d.querySelector(id).value.trim(), msg = d.querySelector("#rv-m") || (() => { const p = document.createElement("p"); p.id = "rv-m"; p.className = "bk-note"; p.setAttribute("aria-live", "polite"); d.querySelector(".rv-box").appendChild(p); return p; })();
-    if (!rate) { msg.textContent = "Please select a star rating."; return; }
-    if (val("#rv-b").length < 10 || !val("#rv-n")) { msg.textContent = "Please add your name and a few words about the book."; return; }
-    const tok = rvSession(); if (!tok) { msg.innerHTML = "Please <a href=\"#login\">log in</a> first (free) so we can keep spam out, then add your review."; return; }
+    const val = id => d.querySelector(id).value.trim(), msg = d.querySelector("#rv-m") || (() => { const p = document.createElement("p"); p.id = "rv-m"; p.className = "bk-note"; p.style.cssText = "font-weight:700;color:#b45309"; p.setAttribute("aria-live", "polite"); d.querySelector(".rv-box").insertBefore(p, d.querySelector(".rv-btns")); return p; })(), show = t => { msg.innerHTML = t; try { msg.scrollIntoView({ block:"center", behavior:"smooth" }); } catch (x) {} };
+    if (!rate) { show("Please select a star rating."); return; }
+    if (val("#rv-b").length < 10 || !val("#rv-n")) { show("Please add your name and a few words about the book."); return; }
+    const tok = rvSession(); if (!tok) { try { sessionStorage.setItem("rd-return", location.hash); } catch (x) {} show("Please <a href=\"#login\" style=\"text-decoration:underline\">log in here</a> first (free, with an email code) so we can keep spam out. Then come back and send your review."); return; }
     const send = ev.target; send.disabled = true; send.textContent = "Sending...";
     const parts = val("#rv-n").split(","), row = { book:slug, name:parts[0].trim().slice(0, 60), city:(parts.slice(1).join(",").trim() || null), stars:rate, title:val("#rv-t").slice(0, 90), body:val("#rv-b").slice(0, 600) };
     fetch(SB.url + "/rest/v1/reviews", { method:"POST", headers:{ apikey:SB.key, Authorization:"Bearer " + tok, "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify(row) })
-      .then(r => { if (!r.ok) throw new Error("x" + r.status); msg.textContent = "Thank you! Your review will appear after Raj checks it."; send.remove(); })
-      .catch(() => { const body = `Book: ${title} (${slug})\nRating: ${row.stars}/5\nName, city: ${val("#rv-n")}\nHeadline: ${row.title}\n\n${row.body}`; location.href = "mailto:samjhowithraj@gmail.com?subject=" + encodeURIComponent("Book review: " + title) + "&body=" + encodeURIComponent(body); send.disabled = false; send.textContent = "Send for review"; });
+      .then(r => { if (!r.ok) throw new Error("x" + r.status); show("Thank you! Your review will appear after Raj checks it."); send.remove(); })
+      .catch(err => { show("Could not send it from the site (" + String(err && err.message || "error") + "). If you are not logged in, log in first. Otherwise your email app will open so you can send the review by email."); const body = `Book: ${title} (${slug})\nRating: ${row.stars}/5\nName, city: ${val("#rv-n")}\nHeadline: ${row.title}\n\n${row.body}`; setTimeout(() => { location.href = "mailto:samjhowithraj@gmail.com?subject=" + encodeURIComponent("Book review: " + title) + "&body=" + encodeURIComponent(body); }, 2500); send.disabled = false; send.textContent = "Send for review"; });
   });
 });
 const BEFORE_AFTER = {};   // slug -> { before:"media/books/ba-<slug>-before.mp4", after:"media/books/ba-<slug>-after.mp4", poster1:"...", poster2:"..." } once the AI clips are made and approved
