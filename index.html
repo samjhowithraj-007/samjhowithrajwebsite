@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;text=TechSamjoR&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal15"><link rel="stylesheet" href="rdbooks.css?v=45"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=5"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=25"></script><script defer src="rdbooks.js?v=71"></script>
+<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal16"><link rel="stylesheet" href="rdbooks.css?v=46"><script src="rdhome.js?v=21"></script><script defer src="rdbar.js?v=13"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=5"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=10"></script><script defer src="cart.js?v=26"></script><script defer src="rdbooks.js?v=74"></script>
 <script>try{if(localStorage.getItem("swr-theme")!=="dark")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="img/botu-apple-180.png">
@@ -1760,8 +1760,9 @@ function thanksPage(){
   const st = (p.get("status") || "").toLowerCase(), pid = p.get("payment_id") || "", key = p.get("license_key") || "";
   const ok = /succe|paid|complet/.test(st) && !/fail|cancel|error/.test(st), bad = !!st && !ok;
   if (ok) setTimeout(() => { try { window.Cart && Cart.clear(); } catch (e) {} }, 1500);
+  if (!bad) setTimeout(() => { try { const el = document.getElementById("th-books"); if (el && window.RDBOOKS && RDBOOKS.myBooks) RDBOOKS.myBooks(el, true); } catch (e) {} }, 900);
   if (pid) setTimeout(() => { try { const w = (window.Cart && Cart.worker) || "https://naukri-saathi.techsamjhoraj.workers.dev"; let tk = ""; try { const j = JSON.parse(localStorage.getItem("rd-session") || "null"); tk = (j && j.at) || ""; } catch (e) {}
-    fetch(w, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "payment", payment_id: pid }) }).then(r => r.ok ? r.json() : null).then(d => { const el = document.getElementById("th-items"); const ids = d && (Array.isArray(d.cart_ids) ? d.cart_ids : Array.isArray(d.items) ? d.items.map(i => i.id) : []); if (el && ids && ids.length) el.innerHTML = "You bought: <b>" + ids.map(id => { let t = id; try { t = (window.Cart && Cart.info(id) && Cart.info(id).title) || id; } catch (e) {} return esc(t); }).join(", ") + "</b>"; }).catch(() => {}); } catch (e) {} }, 400);
+    fetch(w, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "payment", payment_id: pid }) }).then(r => r.ok ? r.json() : null).then(d => { const el = document.getElementById("th-items"); const ids = d && (Array.isArray(d.cart_ids) ? d.cart_ids : Array.isArray(d.items) ? d.items.map(i => i.id) : []); if (el && d && Array.isArray(d.titles) && d.titles.length) el.innerHTML = "You bought: <b>" + d.titles.map(esc).join(", ") + "</b>"; else if (el && ids && ids.length) el.innerHTML = "You bought: <b>" + ids.map(id => { let t = id; try { t = (window.Cart && Cart.info(id) && Cart.info(id).title) || id; } catch (e) {} return esc(t); }).join(", ") + "</b>"; }).catch(() => {}); } catch (e) {} }, 400);
   const e = em ? `<b>${esc(em)}</b>` : "the email you used at checkout";
   const head = ok ? "Payment received" : bad ? "Payment not completed" : "Thank you";
   const lead = ok ? "Thank you! Your payment went through." : bad ? `Dodo Payments reports that this payment was not completed (status: ${esc(st)}). Check your bank or card app. If money was taken, email us the reference below.` : "If your payment went through, your book is on its way.";
@@ -1770,12 +1771,13 @@ function thanksPage(){
   ${bad ? "" : `<ol><li>Dodo Payments emails your receipt and the download link to ${e}.</li><li>Check your inbox, and also Spam and Promotions. It usually arrives in a few minutes.</li><li>Open the email and tap <b>Download</b>. The book is a PDF.</li></ol>`}
   ${key ? `<p>Your licence key: <b style="user-select:all">${esc(key)}</b></p>` : ""}
   <p id="th-items"></p>
+  <div id="th-books"></div>
   ${pid ? `<p style="color:#555b7a">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}
   <p>Did not get the email after 15 minutes? Write to <a href="mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent("My book download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you used to pay${pid ? " and the payment reference above" : ""}, and we will send it to you.</p>
   <p><a class="btn" href="#my-books">Open My Books</a> <a class="btn" href="#shop">Back to books</a></p></section></main>`;
 }
 function render(){
-  if (/[?&]payment_id=/.test(location.search) && !/^#thanks/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search + "#thanks"); } catch (e) {} }   // Dodo adds payment_id to the return URL; show the thank-you page
+  if (/[?&]payment_id=/.test(location.search) && !location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#thanks"); } catch (e) {} }   // Dodo adds payment_id to the return URL; show the thank-you page
   const h = (location.hash || "#classroom").slice(1);
   const [c, l] = find(h);
   let tab = "classroom";

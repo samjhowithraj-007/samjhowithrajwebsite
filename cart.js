@@ -156,7 +156,7 @@
       "<div class='os'><h3>Order summary &bull; " + a.length + (a.length === 1 ? " item" : " items") + "</h3><div class='thumbs'><div>" + a.map(function (id) { var i = info(id); return i.cover ? "<img src='" + esc(i.cover) + "' alt=''>" : ""; }).join("") + "</div><b>Rs " + (dd ? total() : extTotal()) + "</b></div>" + (ex ? "<p class='fine' style='text-align:left'>" + (dd ? "Plus Rs " + extTotal() + " on Gumroad (separate checkout). " : "") + "Gumroad shows the final price, taxes included, on its own page." + "</p>" : "") + "</div>" +
       "<div class='cp'><i>%</i><div><b>Have a coupon code?</b><span>Enter it on the next secure payment page.</span></div></div>" +
       "<div class='bar'>RUN THE CODE LIVE &middot; free sample labs open in Google Colab</div>" +
-      "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='/#terms'>Terms</a> and <a href='/#refund'>Refund policy</a>." + (dd ? " Payment is handled by Dodo Payments." : "") + "</p><p class='fine'>After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).</p></div></div>";
+      "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='/#terms'>Terms</a> and <a href='/#refund'>Refund policy</a>." + (dd ? " Payment is handled by Dodo Payments." : "") + "</p><p class='fine'>After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).</p><p class='fine'>Prices are shown in INR. Outside India, the secure payment page shows your local currency.</p></div></div>";
     co.classList.add("on");
   }
 
