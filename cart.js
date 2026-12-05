@@ -169,7 +169,7 @@
     if (ok) location.hash = "#login";
   }
   var NAUKRI_IDS = ["resume-pack", "book", "bundle"];
-  function returnFor(ids) { for (var i = 0; i < ids.length; i++) if (NAUKRI_IDS.indexOf(ids[i]) >= 0) return "https://www.techsamjhoraj.com/naukri-saathi/"; return "https://www.techsamjhoraj.com/#thanks"; }
+  function returnFor(ids) { return "https://www.techsamjhoraj.com/#thanks"; }   // every Tech cart returns to Payment received (links to My Products); the Naukri Saathi tool is a button inside My Products and #thanks (6 Dec 2026)
   function checkout(opts) {
     opts = opts || {}; var all = items(); if (!all.length) { msg("Your cart is empty."); return Promise.resolve(false); }
     var ex = extItems(), a = dodoItems();
