@@ -11,7 +11,7 @@
     { id: "bundle", title: "Job-Ready bundle: AI Job Search book + 5 resume builds", price: 249, cover: "/media/books/aijob-cover.webp?v=2" },
     { id: "bwa-vol1", title: "Build with AI, Vol 1: Build It (PDF, English)", price: 599, cover: "/media/books/bwa-vol1-cover.webp" },
     { id: "bwa-vol2", title: "Build with AI, Vol 2: Secure, Ship, Get Hired (PDF, English)", price: 299, cover: "/media/books/bwa-vol2-cover.webp" },
-    { id: "bwa-set", title: "Build with AI: both volumes (PDF, English)", price: 799, cover: "/media/books/bwa-vol1-cover.webp" },
+    { id: "bwa-set", title: "Build with AI: both volumes (PDF, English)", price: 799, was: 898, cover: "/media/books/bwa-vol1-cover.webp" },
     { id: "python-libraries", title: "Python Libraries Made Easy (PDF, English)", price: 299, cover: "/media/books/pylibs-cover.webp?v=2" }
   ];
   var ALIAS = { "book-en": "book" };   // the book is one Dodo product (English only)
@@ -23,11 +23,12 @@
   function items() {
     var a = load();
     if (a.indexOf("bundle") > -1) a = a.filter(function (x) { return x !== "book"; });   // the bundle already includes the book
+    if (a.indexOf("bwa-vol1") > -1 && a.indexOf("bwa-vol2") > -1 && a.indexOf("bwa-set") < 0) a.push("bwa-set");   // both volumes in the cart = the Rs 799 set (the Worker does the same swap at checkout, 6 Dec 2026)
     if (a.indexOf("bwa-set") > -1) a = a.filter(function (x) { return x !== "bwa-vol1" && x !== "bwa-vol2"; });   // the set already includes both volumes
     return a;
   }
   function add(id) { id = norm(id); if (!info(id)) return false; var a = load(); if (a.indexOf(id) < 0) a.push(id); save(a); fire(); return true; }
-  function remove(id) { id = norm(id); save(load().filter(function (x) { return x !== id; })); fire(); }
+  function remove(id) { id = norm(id); save(load().filter(function (x) { return x !== id && !(id === "bwa-set" && (x === "bwa-vol1" || x === "bwa-vol2")); })); fire(); }
   function clear() { save([]); fire(); }
   function dodoItems() { return items().filter(function (id) { return !info(id).ext; }); }
   function extItems() { return items().filter(function (id) { return !!info(id).ext; }); }
