@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;text=TechSamjoR&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal17"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=26"></script><script defer src="rdbar.js?v=14"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=7"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=11"></script><script defer src="cart.js?v=34"></script><script defer src="rdbooks.js?v=86"></script>
+<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal17"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=26"></script><script defer src="rdbar.js?v=14"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=7"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=11"></script><script defer src="cart.js?v=36"></script><script defer src="rdbooks.js?v=86"></script>
 <script>try{if(localStorage.getItem("swr-theme")!=="dark")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="img/botu-apple-180.png">
@@ -1358,7 +1358,7 @@ function bookPage(){
       <p class="author">by <b>${BOOK.author}</b> · ${BOOK.cred}</p>
       <div class="pricebox"><div class="price">${p}</div>
         <div class="buyrow">${buyBtn("en", "English edition", now)}</div>
-        ${anyBuy ? `<p class="usdnote">Checkout is in USD: one edition ≈ $${(BOOK.launchOn ? BOOK.usd.launch : BOOK.usd.regular)[0]}, both ≈ $${(BOOK.launchOn ? BOOK.usd.launch : BOOK.usd.regular)[1]} (incl. 18% GST for India). The exact amount follows the exchange rate.</p>` : ""}
+        ${anyBuy ? `<p class="usdnote">Price ₹${now} + tax. The exact amount, with tax, is shown on the secure Dodo Payments page.</p>` : ""}
         <small>${anyBuy ? "Instant PDF download after payment." : "Payments open very soon. Leave your email below to get the launch price."}</small></div>
     </div></section>
   <section class="bookprev" id="bk-prev"><div class="eyebrow">Free preview</div><h2>Peek inside before you buy</h2>
@@ -1808,7 +1808,7 @@ function render(){
   document.body.classList.toggle("rd-home", !!document.querySelector(".rdh"));
   document.querySelectorAll(".tab").forEach(t => t.dataset.tab === tab ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
   fillSocial();
-  document.title = c ? `${l.title} · Tech Samjho Raj` : tab === "privacy" ? "Privacy · Tech Samjho Raj" : tab === "terms" ? "Terms · Tech Samjho Raj" : tab === "refund" ? "Refunds · Tech Samjho Raj" : tab === "shipping" ? "Shipping and delivery · Tech Samjho Raj" : tab === "contact" ? "Contact · Tech Samjho Raj" : h === "book" ? "Build Real Apps with Python (book) · Tech Samjho Raj" : tab === "playground" ? "Python Playground · Tech Samjho Raj" : h === "shop" ? "Shop · Tech Samjho Raj" : h === "jigsaw" ? "Dimaag Dada's Mystery House jigsaw · Tech Samjho Raj" : h === "puzzles" ? "Dimaag Dada · Reasoning Samjho · Tech Samjho Raj" : tab === "workshops" ? "AI workshops for colleges and companies · Tech Samjho Raj" : "Learn Python and AI: Free Video Lessons and Books | Tech Samjho Raj";
+  document.title = h === "my-products" || h === "my-books" ? "My Products · Tech Samjho Raj" : /^thanks/.test(h) ? "Thank you · Tech Samjho Raj" : /^p\//.test(h) ? ((document.querySelector("main h1") || {}).textContent || "Books").split(":")[0].trim() + " · Tech Samjho Raj" : c ? `${l.title} · Tech Samjho Raj` : tab === "privacy" ? "Privacy · Tech Samjho Raj" : tab === "terms" ? "Terms · Tech Samjho Raj" : tab === "refund" ? "Refunds · Tech Samjho Raj" : tab === "shipping" ? "Shipping and delivery · Tech Samjho Raj" : tab === "contact" ? "Contact · Tech Samjho Raj" : h === "book" ? "Build Real Apps with Python (book) · Tech Samjho Raj" : tab === "playground" ? "Python Playground · Tech Samjho Raj" : h === "shop" ? "Shop · Tech Samjho Raj" : h === "jigsaw" ? "Dimaag Dada's Mystery House jigsaw · Tech Samjho Raj" : h === "puzzles" ? "Dimaag Dada · Reasoning Samjho · Tech Samjho Raj" : tab === "workshops" ? "AI workshops for colleges and companies · Tech Samjho Raj" : "Learn Python and AI: Free Video Lessons and Books | Tech Samjho Raj";
 }
 
 app.addEventListener("click", e => {
