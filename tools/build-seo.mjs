@@ -180,7 +180,7 @@ ${c.playlist ? `<p>Every episode is also on <a href="${esc(c.playlist)}">YouTube
 // ---- book pages ----
 const bookOffers = (B, cur = "INR") => [["en", "English edition", B.price], ["hi", "Hinglish edition", B.price], ["both", "Both editions", B.bundle]].map(([k, name, price]) => ({ "@type": "Offer", name, price: String(price), priceCurrency: cur, availability: "https://schema.org/InStock", url: B.buy[k], itemCondition: "https://schema.org/NewCondition" }));
 const FAQ = [
-  ["What format is the Python with Chai book?", "PDF + EPUB, both included in every purchase. The PDF (A5 pages) reads well on a phone, tablet or laptop and prints nicely; the EPUB is for Kindle, Kobo and phone e-book readers."],
+  ["What format is the Build Real Apps with Python book?", "PDF + EPUB, both included in every purchase. The PDF (A5 pages) reads well on a phone, tablet or laptop and prints nicely; the EPUB is for Kindle, Kobo and phone e-book readers."],
   ["English or Hinglish edition?", "Same chapters, same code, same pages. Pick the language you enjoy reading, or get both editions."],
   ["I do not have Python installed. Can I still use the book?", "Yes. Paste any example into the free Python Playground on this site and press Run: it runs in your browser, even on a phone. Almost every example works there."],
   ["Do I need to know coding?", "No. Chapter 1 starts from installing Python. The expert chapters are there when you are ready."],
@@ -188,15 +188,15 @@ const FAQ = [
 ];
 {
   const p = "/python-book/", title = "Python Book in Hinglish and English (PDF + EPUB) | Tech Samjho Raj";
-  const desc = "Python with Chai: 30 illustrated chapters, 300+ pages, from print() to decorators and a real project. English and Hinglish editions, free chapter previews.";
+  const desc = "Build Real Apps with Python: 30 illustrated chapters, 300+ pages, from print() to decorators and a real project. English and Hinglish editions, free chapter previews.";
   const g = [{ "@context": "https://schema.org", "@graph": [orgNode,
     { "@type": "Book", "@id": url(p) + "#book", name: `${BOOK.title}: ${BOOK.sub}`, author: { "@type": "Person", name: BOOK.author }, publisher: { "@id": `${SITE}/#org` }, description: desc, image: url("/media/book-cover-en.jpg"), url: url(p), inLanguage: ["en", "hi-Latn"], bookFormat: "https://schema.org/EBook", genre: "Programming", numberOfPages: 300, offers: bookOffers(BOOK) },
-    { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] }, crumbs([["Home", "/"], ["Python with Chai book", p]])];
+    { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] }, crumbs([["Home", "/"], ["Build Real Apps with Python book", p]])];
   const previews = BOOK.previews.map(n => { const ch = BOOK.chapters.find(c => c[0] === n); return `<li>Chapter ${n}: ${esc(ch ? ch[2] : "")}: <a href="/notes/book-ch${n}-en-preview.pdf">English</a> · <a href="/notes/book-ch${n}-hi-preview.pdf">Hinglish</a></li>`; }).join("");
-  const body = `<p class="crumb"><a href="/">Home</a> › Python with Chai book</p>
-<h1>Python with Chai: learn Python from Basic to Expert, in Hinglish or English</h1>
+  const body = `<p class="crumb"><a href="/">Home</a> › Build Real Apps with Python book</p>
+<h1>Build Real Apps with Python: from zero to your own Tea Shop app, in Hinglish or English</h1>
 <p class="lead">Learn Python the chai way: one cup, one chapter. 30 illustrated chapters (300+ pages) take you from <code>print()</code> to decorators, asyncio and a real capstone project, with Chotu the chai-cup buddy on every page. By ${esc(BOOK.author)}, ${esc(BOOK.cred)}.</p>
-<img src="/media/book-mockup-tech.webp" alt="Python with Chai, Tech Edition (English): 3D view of the navy book with a chai glass on the cover" width="560" height="700" style="max-width:260px"> <img src="/media/book-mockup-hi.webp" alt="Python with Chai, Hinglish Edition: 3D view of the navy book" width="560" height="700" style="max-width:260px">
+<img src="/media/books/python-with-chai-cover-a4.webp?v=3" alt="Build Real Apps with Python book cover" width="560" height="792" style="max-width:260px;height:auto"> <img src="/media/book-mockup-hi.webp" alt="Build Real Apps with Python, Hinglish Edition: 3D view of the navy book" width="560" height="700" style="max-width:260px">
 <ul><li>30 chapters, Basic, Intermediate and Expert</li><li>Two editions: English and Hinglish (or both)</li><li>120+ examples, every output checked by really running the code</li><li>Common mistakes with real error messages, practice, answers, cheat sheets and an index</li></ul>
 <h2>Price</h2>
 <p>Regular price: ${BOOK.price > 0 ? `₹${BOOK.price}` : ""} per edition, ₹${BOOK.bundle} for both editions. A launch offer may be running: <a href="/#book">see today's price on the book page</a>. Checkout is on Gumroad (in US dollars, GST extra for India buyers).</p>
@@ -206,7 +206,7 @@ const FAQ = [
 <h2>Questions</h2>
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
 <p>Python is a trademark of the Python Software Foundation. This book is not affiliated with or endorsed by it.</p>`;
-  write("python-book/index.html", shell({ title, desc, path: p, h: body, jsonld: g, ogImage: "/media/book-cover-en.jpg", ogImageAlt: "Python with Chai book cover, Tech Edition" }));
+  write("python-book/index.html", shell({ title, desc, path: p, h: body, jsonld: g, ogImage: "/media/book-cover-en.jpg", ogImageAlt: "Build Real Apps with Python book cover" }));
   sitemap.push({ loc: p, lastmod: TODAY });
 }
 {   // Reasoning Samjho moved to dimaagdada.com (16 Nov 2026): keep an old-address redirect, out of the sitemap
