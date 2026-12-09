@@ -110,7 +110,7 @@
   var dodoLoad, dodoInit, dodoMode;
   var RETURN_URL = "";
   function money(v, cur) { try { if (typeof v !== "number") return ""; return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "INR" }).format(v / 100); } catch (e) { return ""; } }
-  var INLINE_CHECKOUT = false;   // the in-page Dodo frame was never test-bought, so use the full-page checkout, which reliably returns to the return URL with payment_id and status
+  var INLINE_CHECKOUT = true;   // 9 Dec 2026 (Raj): the Dodo checkout opens in a frame on the page, like Dimaag Dada. Any SDK or load error falls back to the full-page checkout (location.href = url)
   function openOverlay(url, returnUrl) {
     RETURN_URL = returnUrl || RETURN_URL;
     if (!INLINE_CHECKOUT) { location.href = url; return true; }
@@ -131,7 +131,7 @@
             try {
               var t = ev && ev.event_type || "";
               if (t === "checkout.breakdown") { var m = ev.data && ev.data.message, bd = document.getElementById("tsr-bd"); if (m && bd) { var cur = m.currency || m.currencyCode, parts = [["Subtotal", m.subTotal], ["Tax", m.tax], ["Total", m.total]].filter(function (x) { return typeof x[1] === "number"; }); if (parts.length) { bd.hidden = false; bd.innerHTML = parts.map(function (x) { return "<div class='ln" + (x[0] === "Total" ? " big" : "") + "'><span>" + x[0] + "</span><span>" + money(x[1], cur) + "</span></div>"; }).join(""); } } }
-              else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = RETURN_URL; }, 600); }
+              else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = /#thanks$/.test(RETURN_URL) ? RETURN_URL + "?status=succeeded" : RETURN_URL; }, 600); }
               else if (t === "checkout.closed") { setTimeout(function () { if (document.visibilityState === "visible" && co && co.classList.contains("on") && !document.getElementById("dodo-inline-checkout")) showExit("closed"); }, 400); }
               else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} }
               else { try { console.info("Dodo event", t); } catch (e) {} }
