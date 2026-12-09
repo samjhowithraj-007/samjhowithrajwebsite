@@ -101,10 +101,15 @@
 
   var co;
   var DOOR = "<svg viewBox='0 0 64 64' width='84' height='84' aria-hidden='true'><rect x='14' y='8' width='36' height='48' rx='3' fill='#fff' stroke='#4338ca' stroke-width='3'/><path d='M32 8v48' stroke='#4338ca' stroke-width='3'/><rect x='24' y='2' width='16' height='9' rx='2' fill='#e0312f'/><path d='M38 32l8 0m-4-4l4 4-4 4' stroke='#4338ca' stroke-width='3' fill='none' stroke-linecap='round'/></svg>";
+  var sdkClosing = false;
+  function sdkClose() {   // the Dodo SDK keeps its own "open" state: close it before the frame is replaced or reopened, or the next frame comes back empty
+    try { var sd = window.DodoPaymentsCheckout; if (sd && sd.DodoPayments && sd.DodoPayments.Checkout && sd.DodoPayments.Checkout.isOpen()) { sdkClosing = true; sd.DodoPayments.Checkout.close(); setTimeout(function () { sdkClosing = false; }, 900); } } catch (e) { sdkClosing = false; }
+  }
   function showExit(kind) {
     if (!co) return;
-    var paid = kind === "closed";
-    co.innerHTML = "<div class='md'><div class='ex'><div class='art'>" + DOOR + "</div><h3>" + (paid ? "Payment not completed" : "Are you sure you want to exit?") + "</h3><p>" + (paid ? "Nothing was charged. Your cart is saved on this device, so you can try again any time." : "Your cart is saved on this device, so you can come back and pay any time.") + "</p><div class='row'><button type='button' class='alt' data-co-stay>" + (paid ? "Try again" : "Continue to payment") + "</button><button type='button' class='cont' data-co-leave>" + (paid ? "Back to the store" : "Yes, exit") + "</button></div></div></div>";
+    sdkClose();
+    var paid = kind === "closed" || kind === "error" || kind === "expired";
+    co.innerHTML = "<div class='md'><div class='ex'><div class='art'>" + DOOR + "</div><h3>" + (kind === "error" ? "Checkout hit a problem" : kind === "expired" ? "This checkout link expired" : paid ? "Payment not completed" : "Are you sure you want to exit?") + "</h3><p>" + (paid ? "Nothing was charged. Your cart is saved on this device, so you can try again any time." : "Your cart is saved on this device, so you can come back and pay any time.") + "</p><div class='row'><button type='button' class='alt' data-co-stay>" + (paid ? "Try again" : "Continue to payment") + "</button><button type='button' class='cont' data-co-leave>" + (paid ? "Back to the store" : "Yes, exit") + "</button></div></div></div>";
     co.classList.add("on");
   }
   var dodoLoad, dodoInit, dodoMode;
@@ -125,6 +130,7 @@
     function go() {
       try {
         var D = window.DodoPaymentsCheckout && window.DodoPaymentsCheckout.DodoPayments; if (!D) throw new Error("sdk");
+        sdkClose();
         paint();
         if (!dodoInit || dodoMode !== mode) {
           D.Initialize({ mode: mode, displayType: "inline", onEvent: function (ev) {
@@ -132,8 +138,9 @@
               var t = ev && ev.event_type || "";
               if (t === "checkout.breakdown") { var m = ev.data && ev.data.message, bd = document.getElementById("tsr-bd"); if (m && bd) { var cur = m.currency || m.currencyCode, parts = [["Subtotal", m.subTotal], ["Tax", m.tax], ["Total", m.total]].filter(function (x) { return typeof x[1] === "number"; }); if (parts.length) { bd.hidden = false; bd.innerHTML = parts.map(function (x) { return "<div class='ln" + (x[0] === "Total" ? " big" : "") + "'><span>" + x[0] + "</span><span>" + money(x[1], cur) + "</span></div>"; }).join(""); } } }
               else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = /#thanks$/.test(RETURN_URL) ? RETURN_URL + "?status=succeeded" : RETURN_URL; }, 600); }
-              else if (t === "checkout.closed") { setTimeout(function () { if (document.visibilityState === "visible" && co && co.classList.contains("on") && !document.getElementById("dodo-inline-checkout")) showExit("closed"); }, 400); }
-              else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} }
+              else if (t === "checkout.closed") { if (sdkClosing) return; setTimeout(function () { if (document.visibilityState === "visible" && co && co.classList.contains("on") && !document.getElementById("dodo-inline-checkout")) showExit("closed"); }, 400); }
+              else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} showExit("error"); }
+              else if (t === "checkout.link_expired") { showExit("expired"); }
               else { try { console.info("Dodo event", t); } catch (e) {} }
             } catch (e) {}
           } });
