@@ -186,7 +186,7 @@ async function multiState(env, raw) {
 // TECH SAMJHO RAJ (owner: Dodo Manager, with the Website session): Naukri Saathi resume pack, AI Job Search book and bundle, Build with AI books.
 const CART_TECH = { "resume-pack": "pdt_0Nsfhn6O668Dyh0u4DfzT", "book": "pdt_0NsfqBgckSldyix31WYqk", "bundle": "pdt_0Nsfq752nERacUSGTvobA",
   "bwa-vol1": "pdt_0Nt10SrekIJg2LPlMDza0", "bwa-vol2": "pdt_0Nt10ko6xmpcXIPuIYDhp", "bwa-set": "pdt_0Nt117y1tBMUB8AQmIuoX",
-  "python-libraries": "pdt_0Nt6dszRLG4xgDIlnZzWG" };
+  "python-libraries": "pdt_0Nt6dszRLG4xgDIlnZzWG", "python-chai": "pdt_0NtigBrCQZTcL8bOW9A26" };
 const BUNDLES_TECH = { "bundle": ["book"], "bwa-set": ["bwa-vol1", "bwa-vol2"] };   // bundle id: singles it already contains
 // PAISA SAMJHO RAJ (owner: Money PM, with the Paisa website session): Money Book 1 and its bundle.
 const CART_PAISA = { "paisa-book-1-en": "pdt_0NsjpuTI6IjTfSIH4gfLA", "paisa-book-1-hi": "pdt_0Nsjpyd7tpJQMomAyJ8ZH", "money-bundle": "pdt_0Nt12SGwXFZohrPvb6tzH",
@@ -204,11 +204,20 @@ async function checkout(env, body, ip, origin) {
   let map = CART; try { map = JSON.parse(env.CART_MAP || "null") || CART; } catch {}
   let ids = [...new Set((Array.isArray(body.items) ? body.items : []).slice(0, 8).map(x => { x = String(x); return x === "book-en" ? "book" : x; }))].filter(x => map[x]);
   for (const [bid, singles] of Object.entries(BUNDLES)) if (ids.includes(bid)) ids = ids.filter(x => !singles.includes(x));   // a bundle replaces the single items it contains
+  // Raj 6 Dec: a buyer who adds ALL the single volumes pays the set price (Vol 1 + Vol 2 = the Rs 799 set, not Rs 898; EN + HI Money Book = the Rs 399 bundle), whatever the cart on the website shows.
+  const AUTO_SET = { "bwa-set": ["bwa-vol1", "bwa-vol2"], "money-bundle": ["paisa-book-1-en", "paisa-book-1-hi"] };
+  for (const [sid, singles] of Object.entries(AUTO_SET)) if (map[sid] && !ids.includes(sid) && singles.every(x => ids.includes(x))) ids = [sid, ...ids.filter(x => !singles.includes(x))];
   if (!ids.length) return json({ error: "empty cart" }, 400, origin);
   const email = String(body.email || "").trim(), ret = String(body.return_url || "");
-  const payload = { product_cart: ids.map(x => ({ product_id: map[x], quantity: 1 })), return_url: (ret.startsWith("https://www.techsamjhoraj.com/") || ret.startsWith("https://www.paisasamjhoraj.com/")) ? ret.slice(0, 300) : "https://www.techsamjhoraj.com/naukri-saathi/" };
+  const payload = { product_cart: ids.map(x => ({ product_id: map[x], quantity: 1 })), return_url: /^https:\/\/(www\.)?(techsamjhoraj|paisasamjhoraj)\.com\//.test(ret) ? ret.slice(0, 300) : "https://www.techsamjhoraj.com/naukri-saathi/" };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length < 120) payload.customer = { email };
-  let r; try { r = await fetch((env.DODO_BASE || "https://live.dodopayments.com") + "/checkouts", { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + env.DODO_API_KEY }, body: JSON.stringify(payload) }); } catch { return json({ error: "upstream" }, 502, origin); }
+  // Raj 3 Dec: "INR for everyone" is NOT switched on (foreign buyers have no Indian account). It exists only behind the env var FORCE_INR = "1", which is OFF by default, so checkout behaves as before.
+  // The only addition that is on: metadata.cart_ids (harmless); if Dodo ever refuses it, the exact old request is retried so sales never stop.
+  const plain = { ...payload, metadata: { cart_ids: ids.join(",") } };
+  const inr = { ...plain, billing_currency: "INR", billing_address: { country: "IN" }, feature_flags: { allow_currency_selection: false } };
+  const post = body => fetch((env.DODO_BASE || "https://live.dodopayments.com") + "/checkouts", { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + env.DODO_API_KEY }, body: JSON.stringify(body) });
+  const useInr = String(env.FORCE_INR || "") === "1";
+  let r; try { r = await post(useInr ? inr : plain); if (r.status >= 400 && r.status < 500 && useInr) r = await post(plain); if (r.status >= 400 && r.status < 500) r = await post(payload); } catch { return json({ error: "upstream" }, 502, origin); }
   const d = await r.json().catch(() => ({}));
   return d.checkout_url ? json({ checkout_url: d.checkout_url }, 200, origin) : json({ error: "upstream " + r.status }, 502, origin);
 }
@@ -265,12 +274,142 @@ async function fetchJob(raw) {
   return { error: "fetch" };
 }
 
+// ===== MY BOOKS (Raj 3 Dec): a purchase index per buyer email in KV PURCHASES, filled by the Dodo webhook and by self-healing payment lookups. =====
+// Keys: pay:<payment_id> = {payment_id, customer_id, email, date, items:[cart ids], product_ids, status paid|refunded|disputed}, user:<email> = [payment ids], wh:<webhook-id> = idempotency (30 days).
+// Secrets/bindings (Raj sets them, never in chat or logs): DODO_WEBHOOK_SECRET (whsec_...), DODO_API_KEY (already set), KV binding PURCHASES. Without them these routes answer 503 and checkout is unaffected.
+const SB_URL = "https://vnktvgiordacnyxbwaae.supabase.co", SB_KEY = "sb_publishable_e4fMGkoBfVsvvWudF9JTsQ_iWj-l8iT";   // the site's public login values (not secrets): used only to ask Supabase who owns a login token
+// ---- Brand scoping (Raj 6 Dec): each website shows ONLY its own brand's products. The brand comes from the VERIFIED request Origin (the origin allow-list check already runs first); an id missing from this map is shown on NO site (fail closed): add it here when a new product goes Live. Purchase records stay one per email in KV, nothing is lost. (dimaagdada.com is served by dada-pay, not by this Worker.) ----
+const BRAND_OF = { "resume-pack": "tech", "book": "tech", "bundle": "tech", "bwa-vol1": "tech", "bwa-vol2": "tech", "bwa-set": "tech", "python-libraries": "tech", "python-chai": "tech",
+  "paisa-book-1-en": "paisa", "paisa-book-1-hi": "paisa", "money-bundle": "paisa", "paisa-tracker": "paisa", "paisa-planner": "paisa" };
+const brandOfOrigin = o => /^https:\/\/(www\.)?techsamjhoraj\.com$/.test(o) ? "tech" : /^https:\/\/(www\.)?paisasamjhoraj\.com$/.test(o) ? "paisa" : "";
+const inBrand = (cid, brand) => !!brand && BRAND_OF[cid] === brand;
+const TITLES = { "resume-pack": "Naukri Saathi resume pack (3 tailored resumes + cover letters)", "book": "AI Job Search book (English) + 1 resume build", "bundle": "Job-Ready bundle: AI Job Search book + 5 resume builds",
+  "bwa-vol1": "Build with AI, Vol 1: Build It (PDF, English)", "bwa-vol2": "Build with AI, Vol 2: Secure, Ship, Get Hired (PDF, English)", "bwa-set": "Build with AI: both volumes (PDF, English)", "python-libraries": "Python Libraries Made Easy (PDF, English)", "python-chai": "Build Real Apps with Python (PDF, English)",
+  "paisa-book-1-en": "Money Made Simple: From Salary to Savings (English PDF)", "paisa-book-1-hi": "Paisa Samjho (Hindi PDF)", "money-bundle": "Money Made Simple + Paisa Samjho (English + Hindi)", "paisa-tracker": "Budget + EMI + Goals Tracker (Excel + Google Sheets)", "paisa-planner": "Family Money Planner (Excel + Google Sheets)" };
+const PRODUCT_TO_CART = Object.fromEntries(Object.entries(CART).map(([c, p]) => [p, c]));
+const GRANT_HINT = { "bwa-vol1": ["volume 1"], "bwa-vol2": ["volume 2"], "bwa-set": ["both volumes"], "book": ["ai job search book"], "python-libraries": ["python libraries"], "python-chai": ["build real apps"],
+  "paisa-book-1-en": ["english pdf", "money made simple"], "paisa-book-1-hi": ["hindi pdf", "paisa samjho"], "money-bundle": ["money book 1"], "paisa-tracker": ["tracker"], "paisa-planner": ["planner"] };
+const lc = s => String(s || "").trim().toLowerCase();
+async function pGet(env, k) { try { return await env.PURCHASES.get(k); } catch { throw new KvBusy("busy"); } }
+async function pPut(env, k, v, o) { try { return await env.PURCHASES.put(k, v, o); } catch { throw new KvBusy("busy"); } }
+const dodoBase = env => String(env.DODO_BASE || "https://live.dodopayments.com").replace(/\/$/, "");
+async function dodoCall(env, path, method = "GET") {
+  if (!env.DODO_API_KEY) return null;
+  try { const r = await fetch(dodoBase(env) + path, { method, headers: { authorization: "Bearer " + env.DODO_API_KEY, "content-type": "application/json" } }); return r.ok ? await r.json().catch(() => null) : null; } catch { return null; }
+}
+const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+function same(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+// Standard Webhooks: signed content = "<webhook-id>.<webhook-timestamp>.<raw body>", HMAC-SHA256 with the base64 key after "whsec_", header "v1,<base64>" (several allowed, space separated).
+async function verifyWebhook(req, raw, env) {
+  const id = req.headers.get("webhook-id"), ts = req.headers.get("webhook-timestamp"), sig = req.headers.get("webhook-signature");
+  let secret = String(env.DODO_WEBHOOK_SECRET || "").trim();
+  if (!id || !ts || !sig || !secret) return false;
+  if (!(Math.abs(Date.now() / 1000 - Number(ts)) <= 300)) return false;   // 5 minute window against replays
+  if (secret.startsWith("whsec_")) secret = secret.slice(6);
+  let keyBytes; try { keyBytes = Uint8Array.from(atob(secret), c => c.charCodeAt(0)); } catch (e) { return false; }
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = b64(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${ts}.${raw}`)));
+  return sig.split(" ").some(p => { const [v, s] = p.split(","); return v === "v1" && s && same(s, mac); });
+}
+async function whoami(token) {   // the buyer's email from the site's own Supabase login token; "" if the token is not valid
+  if (typeof token !== "string" || token.length < 20 || token.length > 4000) return "";
+  try { const r = await fetch(SB_URL + "/auth/v1/user", { headers: { apikey: SB_KEY, authorization: "Bearer " + token } }); if (!r.ok) return ""; const u = await r.json().catch(() => null); if (!u) return "";
+    if (("email_confirmed_at" in u || "confirmed_at" in u) && !(u.email_confirmed_at || u.confirmed_at)) return "";   // an unconfirmed address can never read anyone's books
+    return lc(u.email); } catch { return ""; }
+}
+async function savePurchase(env, pay, status) {   // never downgrades a refunded/disputed record back to paid (out-of-order events)
+  const email = lc(pay.email), pid = String(pay.payment_id || ""); if (!email || !pid) return null;
+  const old = JSON.parse((await pGet(env, "pay:" + pid)) || "null") || {};
+  const pids = (pay.product_ids || []).filter(Boolean), carts = [...new Set(pids.map(p => PRODUCT_TO_CART[p]).filter(Boolean))];
+  const rec = { payment_id: pid, customer_id: pay.customer_id || old.customer_id || "", email, date: pay.date || old.date || new Date().toISOString(),
+    items: carts.length ? carts : (old.items || []), product_ids: pids.length ? pids : (old.product_ids || []), status: (old.status === "refunded" || old.status === "disputed") && status === "paid" ? old.status : status };
+  await pPut(env, "pay:" + pid, JSON.stringify(rec));
+  const list = JSON.parse((await pGet(env, "user:" + email)) || "[]");
+  if (!list.includes(pid)) { list.push(pid); await pPut(env, "user:" + email, JSON.stringify(list.slice(-100))); }
+  return rec;
+}
+async function setStatus(env, pid, status) {
+  const rec = JSON.parse((await pGet(env, "pay:" + pid)) || "null") || { payment_id: pid, items: [], product_ids: [], email: "" };
+  rec.status = status; await pPut(env, "pay:" + pid, JSON.stringify(rec));
+}
+async function webhook(req, env) {   // Dodo -> us. Source of truth for "paid", "refunded", "disputed".
+  if (!env.PURCHASES || !env.DODO_WEBHOOK_SECRET) return new Response("not switched on", { status: 503 });
+  const raw = await req.text();
+  if (!(await verifyWebhook(req, raw, env))) return new Response("bad signature", { status: 400 });
+  let ev; try { ev = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
+  const wid = req.headers.get("webhook-id");
+  if (await pGet(env, "wh:" + wid)) return new Response("ok");   // Dodo retries: already handled
+  const t = String(ev.type || ""), d = ev.data || {}, pid = String(d.payment_id || (d.payment && d.payment.payment_id) || "");
+  if (t === "payment.succeeded") {
+    const cust = d.customer || {};
+    let rec = { payment_id: pid, customer_id: cust.customer_id, email: cust.email, date: d.created_at || ev.timestamp, product_ids: (Array.isArray(d.product_cart) ? d.product_cart.map(x => x && x.product_id) : []).concat(d.product_id ? [d.product_id] : []) };
+    if ((!rec.email || !rec.product_ids.length) && pid) { const full = await dodoCall(env, "/payments/" + pid); if (full) { const fc = full.customer || {}; rec = { ...rec, customer_id: rec.customer_id || fc.customer_id, email: rec.email || fc.email, date: rec.date || full.created_at, product_ids: rec.product_ids.length ? rec.product_ids : (full.product_cart || []).map(x => x && x.product_id) }; } }
+    await savePurchase(env, rec, "paid");
+  } else if (t === "refund.succeeded") { if (pid) await setStatus(env, pid, "refunded"); }
+  else if (t === "dispute.opened" || t === "dispute.lost") { if (pid) await setStatus(env, pid, "disputed"); }
+  else if (t === "dispute.won") { if (pid) { const cur = JSON.parse((await pGet(env, "pay:" + pid)) || "null"); if (cur && cur.status === "disputed") await setStatus(env, pid, "paid"); } }   // only a disputed payment is restored; a refund in the meantime stays refunded
+  await pPut(env, "wh:" + wid, "1", { expirationTtl: 30 * 86400 });   // marked done only after the write, so a failed write is retried by Dodo
+  return new Response("ok");
+}
+const listOf = g => Array.isArray(g) ? g : (g && (g.items || g.data)) || [];
+// Auto-heal for a verified buyer: when he opens My Books, look up HIS succeeded Dodo payments by his verified email and file them (so nobody needs a special link and a late/missing webhook never hides a purchase).
+// Safety: only payments whose customer email equals the verified login email are ever stored, whatever Dodo returns. At most one lookup per 10 minutes per buyer.
+async function healByEmail(env, email) {
+  if (!env.DODO_API_KEY) return;
+  if (await pGet(env, "heal:" + email)) return;
+  await pPut(env, "heal:" + email, "1", { expirationTtl: 120 });   // one Dodo lookup per 2 minutes per buyer (short, so a first failed lookup is retried soon)
+  const custs = listOf(await dodoCall(env, "/customers?email=" + encodeURIComponent(email))).filter(c => c && lc(c.email) === email);
+  let pays = [];
+  for (const c of custs.slice(0, 3)) pays = pays.concat(listOf(await dodoCall(env, "/payments?page_size=100&customer_id=" + encodeURIComponent(c.customer_id))));
+  if (!custs.length) pays = listOf(await dodoCall(env, "/payments?page_size=100"));   // fallback: the latest payments, filtered by email below
+  for (const p of pays.slice(0, 100)) {
+    const pid = p && String(p.payment_id || ""); if (!/^pay_[A-Za-z0-9]{8,64}$/.test(pid)) continue;
+    const refunded = x => /refund/.test(lc(x.status) + " " + lc(x.refund_status)) || (Array.isArray(x.refunds) && x.refunds.length > 0);   // a refunded payment is never filed as paid (refunds otherwise arrive only through the webhook)
+    if (lc(p.customer && p.customer.email) !== email || !/succe|paid/.test(lc(p.status)) || refunded(p)) continue;
+    if (await pGet(env, "pay:" + pid)) continue;   // already known (the webhook or an earlier lookup)
+    const full = Array.isArray(p.product_cart) && p.product_cart.length ? p : await dodoCall(env, "/payments/" + pid);
+    if (!full || lc(full.customer && full.customer.email) !== email || refunded(full)) continue;
+    await savePurchase(env, { payment_id: pid, customer_id: (full.customer || {}).customer_id, email, date: full.created_at, product_ids: (full.product_cart || []).map(x => x && x.product_id) }, "paid");
+  }
+}
+async function paymentInfo(env, pid) {   // status + cart ids for the #thanks page; heals a missing record from Dodo itself (so a late webhook never hides a paid order)
+  let rec = JSON.parse((await pGet(env, "pay:" + pid)) || "null");
+  if (!rec || !rec.items || !rec.items.length) {
+    const full = await dodoCall(env, "/payments/" + pid);
+    if (full) {
+      const st = String(full.status || "").toLowerCase(), c = full.customer || {};
+      if (/succe|paid/.test(st)) rec = await savePurchase(env, { payment_id: pid, customer_id: c.customer_id, email: c.email, date: full.created_at, product_ids: (full.product_cart || []).map(x => x && x.product_id) }, "paid") || rec;
+      else if (!rec) return { status: /fail|cancel/.test(st) ? "failed" : "pending", cart_ids: [] };
+    }
+  }
+  return rec ? { status: rec.status, cart_ids: rec.items || [] } : { status: "unknown", cart_ids: [] };
+}
+async function grantFiles(env, rec, cid) {   // every file (book + labs) of this buyer's matching Dodo grants, with FRESH links (they expire in 15 minutes), book first
+  if (!rec.customer_id) return [];
+  const g = await dodoCall(env, "/customers/" + encodeURIComponent(rec.customer_id) + "/entitlement-grants?integration_type=digital_files");
+  const list = Array.isArray(g) ? g : (g && (g.items || g.data)) || [], hints = GRANT_HINT[cid] || [], pid = lc(rec.payment_id), files = [];
+  const nameOf = u => { try { return decodeURIComponent(new URL(u).pathname.split("/").pop() || "file"); } catch { return "file"; } };
+  const kindOf = n => /\.(pdf|epub)$/i.test(n) ? "book" : /\.zip$/i.test(n) || /lab/i.test(n) ? "labs" : "book";   // by extension first: a book whose file name contains "lab" stays a book
+  const walk = node => { if (!node || typeof node !== "object") return; if (typeof node.download_url === "string" && /^https:\/\//.test(node.download_url) && !files.some(f => f.url === node.download_url)) { const n = String(node.file_name || node.filename || node.name || nameOf(node.download_url)); files.push({ name: n, url: node.download_url, kind: kindOf(n) }); } for (const v of Object.values(node)) if (v && typeof v === "object") walk(v); };
+  for (const gr of list) { const hay = lc(JSON.stringify(gr)); if (hay.includes(pid) || hints.some(h => hay.includes(h))) walk(gr); }
+  files.sort((a, b) => (a.kind === "book" ? 0 : 1) - (b.kind === "book" ? 0 : 1));
+  return files;
+}
+async function downloadLink(env, rec, cid) {   // a FRESH Dodo link every click (links expire in 15 minutes); falls back to the Dodo customer portal
+  if (!rec.customer_id) return null;
+  const files = await grantFiles(env, rec, cid);
+  if (files.length) return { url: files[0].url, urls: files.map(f => f.url), files, via: "files" };
+  const p = await dodoCall(env, "/customers/" + encodeURIComponent(rec.customer_id) + "/customer-portal/session", "POST");
+  return p && p.link ? { url: p.link, via: "portal" } : null;
+}
+
 export default {
   async fetch(req, env) {
     try { return await this.run(req, env); }
     catch (e) { if (e instanceof KvBusy) return json({ error: "busy" }, 503, req.headers.get("origin") || ""); throw e; }
   },
   async run(req, env) {
+    if (req.method === "POST" && new URL(req.url).pathname === "/webhook") return webhook(req, env);   // Dodo has no Origin header: handled before the origin check, protected by its signature
     const origin = req.headers.get("origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (req.method !== "POST") return json({ error: "method" }, 405, origin);
@@ -289,6 +428,53 @@ export default {
     }
 
     if (action === "checkout") return checkout(env, body, ip, origin);
+
+    // ---- My Books: only the logged-in buyer's own purchases (token = the site's Supabase access token). Aliases: my/purchases, payment/order-status. ----
+    if (action === "purchases" || action === "my") {
+      if (!env.PURCHASES) return json({ error: "off" }, 503, origin);
+      const email = await whoami(body.token); if (!email) return json({ error: "signed out" }, 401, origin);
+      try { await healByEmail(env, email); } catch (e) { if (e instanceof KvBusy) throw e; }   // a Dodo lookup problem must never break the page
+      const ids = JSON.parse((await pGet(env, "user:" + email)) || "[]"), out = [];
+      for (const pid of ids.slice(-50)) {
+        const rec = JSON.parse((await pGet(env, "pay:" + pid)) || "null");
+        if (!rec || rec.email !== email || !["paid", "refunded", "disputed"].includes(rec.status)) continue;
+        for (const cid of (rec.items || [])) if (inBrand(cid, brandOfOrigin(origin))) out.push({ payment_id: rec.payment_id, cart_id: cid, title: TITLES[cid] || cid, date: rec.date, status: rec.status });   // only this website's own brand
+      }
+      out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      return json({ email, brand: brandOfOrigin(origin), purchases: out }, 200, origin);
+    }
+    if (action === "download") {
+      if (!env.PURCHASES) return json({ error: "off" }, 503, origin);
+      const email = await whoami(body.token); if (!email) return json({ error: "signed out" }, 401, origin);
+      const pid = String(body.payment_id || ""), cid = String(body.cart_id || body.item || "");
+      const rec = /^pay_[A-Za-z0-9]{8,64}$/.test(pid) ? JSON.parse((await pGet(env, "pay:" + pid)) || "null") : null;
+      if (!rec || rec.email !== email || !(rec.items || []).includes(cid) || !inBrand(cid, brandOfOrigin(origin))) return json({ error: "not found" }, 404, origin);   // another brand's product is "not found" on this website
+      if (rec.status !== "paid") return json({ error: "not available" }, 403, origin);
+      const link = await downloadLink(env, rec, cid);
+      return link ? json(link, 200, origin) : json({ error: "link" }, 502, origin);
+    }
+    if (action === "read") {   // in-page reader: the Worker fetches the BOOK pdf with a fresh Dodo link and streams it to the logged-in owner; nothing is stored, no public URL exists
+      if (!env.PURCHASES) return json({ error: "off" }, 503, origin);
+      const email = await whoami(body.token); if (!email) return json({ error: "signed out" }, 401, origin);
+      const pid = String(body.payment_id || ""), cid = String(body.cart_id || body.item || "");
+      const rec = /^pay_[A-Za-z0-9]{8,64}$/.test(pid) ? JSON.parse((await pGet(env, "pay:" + pid)) || "null") : null;
+      if (!rec || rec.email !== email || !(rec.items || []).includes(cid) || !inBrand(cid, brandOfOrigin(origin))) return json({ error: "not found" }, 404, origin);   // another brand's product is "not found" on this website
+      if (rec.status !== "paid") return json({ error: "not available" }, 403, origin);
+      if (!(await bump(env, "rd:" + new Date().toISOString().slice(0, 13) + ":" + email, 60, 4000))) return json({ error: "limit" }, 429, origin);
+      const book = (await grantFiles(env, rec, cid)).find(f => f.kind === "book" && /\.pdf$/i.test(f.name));   // only a real .pdf is streamed as application/pdf (an EPUB or other file is never labelled as PDF)
+      if (!book) return json({ error: "link" }, 502, origin);
+      let up; try { up = await fetch(book.url); } catch { return json({ error: "link" }, 502, origin); }
+      if (!up.ok || !up.body || Number(up.headers.get("content-length") || 0) > 60 * 1024 * 1024) return json({ error: "link" }, 502, origin);
+      return new Response(up.body, { status: 200, headers: { "content-type": "application/pdf", "content-disposition": "inline", "cache-control": "private, no-store", ...cors(origin) } });
+    }
+    if (action === "payment" || action === "order-status") {
+      if (!env.PURCHASES) return json({ error: "off" }, 503, origin);
+      const pid = String(body.payment_id || ""); if (!/^pay_[A-Za-z0-9]{8,64}$/.test(pid)) return json({ error: "bad payment id" }, 400, origin);
+      if (!(await bump(env, "p:" + new Date().toISOString().slice(0, 13) + ":" + ip, 60, 4000))) return json({ error: "limit" }, 429, origin);
+      const info = await paymentInfo(env, pid), brand = brandOfOrigin(origin), all = info.cart_ids || [], mine = all.filter(c => inBrand(c, brand));
+      if (all.length && !mine.length) return json({ status: "unknown", cart_ids: [], titles: [], brand }, 200, origin);   // a payment of another brand is invisible here
+      return json({ ...info, cart_ids: mine, titles: mine.map(c => TITLES[c] || c), brand }, 200, origin);
+    }
 
     if (action === "job_url") {
       const day = new Date().toISOString().slice(0, 10);
