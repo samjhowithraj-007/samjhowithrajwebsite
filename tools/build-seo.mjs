@@ -158,7 +158,7 @@ ${l.code ? `<h2>The code</h2>\n<pre><code>${esc(l.code)}</code></pre>${l.output 
 
 // ---- course hubs ----
 const HUB = {
-  python: { title: "Learn Python Free in Hinglish: 20 Lessons | Tech Samjho Raj", h1: "Learn Python free, the chai way", desc: "20 short Python lessons: a Hinglish video, simple English notes and code you can run. From print() and variables to loops. No sign-up, no install." },
+  python: { title: "Learn Python Free: 20 Video Lessons | Tech Samjho Raj", h1: "Learn Python free, the chai way", desc: "20 short Python lessons: a video, simple English notes and code you can run. From print() and variables to loops. No sign-up, no install." },
   chatbot: { title: "Chatbot Kaise Banaye Python Mein: Free Lessons | Tech Samjho Raj", h1: "Chatbot kaise banaye Python mein: build a chai chatbot", desc: "Build a chatbot in Python step by step: if-else, dictionaries, input(), random replies and a bill calculator. Short Hinglish videos and runnable code, free." },
   agentic: { title: "Agentic AI Kya Hai? AI Agents Explained | Tech Samjho Raj", h1: "Agentic AI kya hai? AI agents explained with Bunty", desc: "What is agentic AI? Short episodes with Bunty the AI intern: goals, tools, the agent loop, planning and memory, in simple words. Free." },
 };
