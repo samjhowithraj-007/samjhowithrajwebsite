@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;text=TechSamjoR&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal17"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=25"></script><script defer src="rdbar.js?v=14"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=7"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=11"></script><script defer src="cart.js?v=30"></script><script defer src="rdbooks.js?v=83"></script>
+<link rel="stylesheet" href="redesign.css?v=1000"><link rel="stylesheet" href="rdhome.css?v=16"><link rel="stylesheet" href="rdlight.css?v=pal17"><link rel="stylesheet" href="rdbooks.css?v=47"><script src="rdhome.js?v=26"></script><script defer src="rdbar.js?v=14"></script><script defer src="rdtools.js?v=6"></script><script defer src="rdlearn.js?v=4"></script><script defer src="rdauth.js?v=7"></script><script defer src="rdplayer.js?v=2"></script><script defer src="rdnews.js?v=11"></script><script defer src="cart.js?v=32"></script><script defer src="rdbooks.js?v=86"></script>
 <script>try{if(localStorage.getItem("swr-theme")!=="dark")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="img/botu-apple-180.png">
@@ -1317,9 +1317,7 @@ const BOOK = {
   cred: "AI expert · Azure & Claude certified AI architect · 20 years in tech",
   price: 499, launch: 399, bundle: 799, bundleLaunch: 699,   // 8 Nov 2026: regular 499 / 799 both; launch offer ended 15 Nov
   launchEnds: "2026-11-16T00:00:00+05:30", launchEndsLabel: "15 Nov",
-  buy: { en: "https://samjhowithraj.gumroad.com/l/python-with-chai-en",
-         hi: "https://samjhowithraj.gumroad.com/l/python-with-chai-en",
-         both: "https://samjhowithraj.gumroad.com/l/python-with-chai-en" },
+  buy: { en: "#shop", hi: "", both: "#shop" },   // checkout is the Dodo cart (id python-chai) since 9 Dec 2026; "#shop" is only the no-script fallback
   cover: { en: "media/books/python-with-chai-cover-a4.webp?v=3", hi: "media/book-cover-hi.jpg" },   // en = the Tech Edition cover since 8 Nov 2026
   mockup: "media/books/python-with-chai-cover-a4.webp?v=3", mockupHi: "media/book-mockup-hi.webp",   // both editions shown since 8 Nov 2026
   chapters: [[1, "basic", "Hello, Python!", "Hello, Python!"], [2, "basic", "Variables and data types", "Variables aur data types"], [3, "basic", "Strings: playing with text", "Strings: text se khelo"], [4, "basic", "Numbers, maths and input()", "Numbers, maths aur input()"], [5, "basic", "Decisions: if, elif, else", "Faisle: if, elif, else"], [6, "basic", "Loops: do it again and again", "Loops: baar baar karo"], [7, "basic", "Lists: many items, one box", "Lists: kai items, ek dabba"], [8, "basic", "Tuples and sets", "Tuples aur sets"], [9, "basic", "Dictionaries: the menu card", "Dictionaries: menu card"], [10, "basic", "Functions: write once, use forever", "Functions: ek baar likho, hamesha use karo"], [11, "inter", "Errors and debugging", "Errors aur debugging"], [12, "inter", "Files, CSV and JSON", "Files, CSV aur JSON"], [13, "inter", "Modules and the standard library", "Modules aur standard library"], [14, "inter", "Classes and objects", "Classes aur objects"], [15, "inter", "OOP: inheritance and magic methods", "OOP: inheritance aur magic methods"], [16, "inter", "Comprehensions, lambda and sorting", "Comprehensions, lambda aur sorting"], [17, "inter", "Iterators and generators", "Iterators aur generators"], [18, "inter", "collections and itertools", "collections aur itertools"], [19, "inter", "Recursion, scope and closures", "Recursion, scope aur closures"], [20, "inter", "Project: the Chai Shop app", "Project: Chai Shop app"], [21, "expert", "Decorators", "Decorators"], [22, "expert", "Context managers", "Context managers"], [23, "expert", "Type hints and dataclasses", "Type hints aur dataclasses"], [24, "expert", "Testing with pytest", "pytest se testing"], [25, "expert", "Packages, venv and pip", "Packages, venv aur pip"], [26, "expert", "Logging and command-line apps", "Logging aur command-line apps"], [27, "expert", "Threads and processes", "Threads aur processes"], [28, "expert", "asyncio: async and await", "asyncio: async aur await"], [29, "expert", "Web APIs, JSON and regex", "Web APIs, JSON aur regex"], [30, "expert", "Performance, and the expert capstone", "Performance, aur expert capstone"]],
@@ -1339,7 +1337,7 @@ const bookTitle = n => (BOOK.chapters.find(c => c[0] === n) || [n, "", ""])[2];
 const preview = (n, lang) => `notes/book-ch${n}-${lang}-preview.pdf`;
 function buyBtn(key, label, price){
   const url = BOOK.buy[key] && BOOK.buy[key];
-  return url ? `<a class="btn primary" href="${url}" target="_blank" rel="noopener">${label} · ₹${price}</a>`
+  return url ? `<a class="btn primary" href="${url}" data-bk-buy="python-chai" rel="noopener">${label} · ₹${price}</a>`
              : `<span class="btn" aria-disabled="true">${label} · Coming soon</span>`;
 }
 function bookPage(){
@@ -1353,15 +1351,15 @@ function bookPage(){
     <div><div class="eyebrow">New book · English · by ${BOOK.author}</div><h2>${BOOK.title}: ${BOOK.sub}</h2>
       <p class="lead">Learn Python the chai way: one cup, one chapter. 30 illustrated chapters take you from <code>print()</code> to decorators, asyncio and a real capstone project, with Chotu the chai-cup buddy on every page.</p>
       <ul class="ticks">
-        <li>30 chapters · 300+ illustrated pages · Basic → Intermediate → Expert</li>
-        <li>English edition, PDF + EPUB</li>
+        <li>30 chapters · 247 illustrated pages · Basic → Intermediate → Expert</li>
+        <li>English edition, PDF</li>
         <li>120+ examples; every output checked by really running the code</li>
         <li>Common mistakes with real error messages, practice, answers, cheat sheets and an index</li></ul>
       <p class="author">by <b>${BOOK.author}</b> · ${BOOK.cred}</p>
       <div class="pricebox"><div class="price">${p}</div>
         <div class="buyrow">${buyBtn("en", "English edition", now)}</div>
         ${anyBuy ? `<p class="usdnote">Checkout is in USD: one edition ≈ $${(BOOK.launchOn ? BOOK.usd.launch : BOOK.usd.regular)[0]}, both ≈ $${(BOOK.launchOn ? BOOK.usd.launch : BOOK.usd.regular)[1]} (incl. 18% GST for India). The exact amount follows the exchange rate.</p>` : ""}
-        <small>${anyBuy ? "Instant PDF + EPUB download after payment." : "Payments open very soon. Leave your email below to get the launch price."}</small></div>
+        <small>${anyBuy ? "Instant PDF download after payment." : "Payments open very soon. Leave your email below to get the launch price."}</small></div>
     </div></section>
   <section class="bookprev" id="bk-prev"><div class="eyebrow">Free preview</div><h2>Peek inside before you buy</h2>
     <p class="lead">Each preview shows a chapter's title page, its chai-shop story and a sneak peek of the rest.</p>
@@ -1369,12 +1367,12 @@ function bookPage(){
       <div><a href="${preview(n, "en")}" target="_blank" rel="noopener">Read the free preview</a></div></div>`).join("")}</div></section>
   <section class="booktoc"><div class="eyebrow">Inside the book</div><h2>Contents</h2><div class="toc3">${toc}</div></section>
   <section class="bookfaq"><div class="eyebrow">Questions</div><h2>Good to know</h2>
-    <details><summary>What format is it?</summary><p>PDF + EPUB, both included in every purchase. The PDF (A5 pages) reads well on a phone, tablet or laptop and prints nicely; the EPUB is for Kindle, Kobo and phone e-book readers.</p></details>
+    <details><summary>What format is it?</summary><p>A PDF e-book, included in every purchase. The PDF (A4 pages) reads well on a phone, tablet or laptop and prints nicely.</p></details>
     <details><summary>I don't have Python installed. Can I still use the book?</summary><p>Yes. Paste any example into the free <a href="#playground">Playground</a> and press Run: it runs right in your browser, even on a phone. Almost every example works there; only a few advanced ones (threads and processes, real web requests, terminal commands like <code>pip install</code>) need Python on a computer.</p></details>
     <details><summary>Do I need to know coding?</summary><p>No. Chapter 1 starts from installing Python. The expert chapters are there when you're ready.</p></details>
     <details><summary>Something wrong with my copy?</summary><p>Email <span class="mail">samjhowithraj@gmail.com</span> with your order number.</p></details>
     <p class="disc">Python is a trademark of the Python Software Foundation. This book is not affiliated with or endorsed by it.</p></section>
-  ${anyBuy && !DIWALI.on ? "" : signup("Get one email when the book is available, with the launch price.")}${window.RDBOOKS && anyBuy ? `<div class="bk">${RDBOOKS.sticky({ price: "₹" + now, label: "Buy · English", href: BOOK.buy.en || BOOK.buy.both, preview: "#bk-prev", previewLabel: "Preview" })}</div>` : ""}`;
+  ${anyBuy && !DIWALI.on ? "" : signup("Get one email when the book is available, with the launch price.")}${window.RDBOOKS && anyBuy ? `<div class="bk">${RDBOOKS.sticky({ price: "₹" + now, label: "Buy · English", href: BOOK.buy.en || BOOK.buy.both, buy: "python-chai", preview: "#bk-prev", previewLabel: "Preview" })}</div>` : ""}`;
 }
 function dadaCard(){   // Dimaag Dada has its own website (16 Nov 2026)
   return `<a class="bookcard dada" href="https://www.dimaagdada.com/" target="_blank" rel="noopener"><img class="dada3d" src="img/dada-3d.webp" alt="Dimaag Dada" loading="lazy" width="208" height="360">
@@ -1596,7 +1594,7 @@ function terms(){
     <h2>Who we are</h2><p>Tech Samjho Raj (techsamjhoraj.com) is run by Pragya Raj, Plot 37, Sector 12, Bharat Ekta Ltd, Bandhgora, Bokaro, Jharkhand 827012, India. Brand name: Samjho with Raj. See the <a href="#contact">contact page</a>.</p>
     <h2>Free lessons</h2><p>The lessons, notes, the Python Playground and the free chapter previews are free to use for your own learning. You do not need an account.</p>
     <h2>Paid products</h2><ul>
-      <li>We sell digital products: the <a href="#book">Build Real Apps with Python</a> book (PDF + EPUB, English) and the AI Job Search book (PDF, English). The Reasoning Samjho puzzle book is sold on <a href="https://www.dimaagdada.com/reasoning-puzzles/" rel="noopener">dimaagdada.com</a> and the money books on <a href="https://www.paisasamjhoraj.com/#books" rel="noopener">paisasamjhoraj.com</a>. Prices are shown in rupees on the product page. Taxes are included where the law requires.</li>
+      <li>We sell digital products: the <a href="#book">Build Real Apps with Python</a> book (PDF, English) and the AI Job Search book (PDF, English). The Reasoning Samjho puzzle book is sold on <a href="https://www.dimaagdada.com/reasoning-puzzles/" rel="noopener">dimaagdada.com</a> and the money books on <a href="https://www.paisasamjhoraj.com/#books" rel="noopener">paisasamjhoraj.com</a>. Prices are shown in rupees on the product page. Taxes are included where the law requires.</li>
       <li>Payment is taken by our payment partners (today Gumroad, and Razorpay once it is switched on). They handle your card, UPI or bank details; we never see or store them.</li>
       <li>Workshops for colleges and companies are agreed by email. Price, dates and terms are confirmed in writing before any payment.</li>
       <li>The Live Cohort is a waitlist for now. No payment is taken until the dates and the price are published.</li></ul>
@@ -1623,7 +1621,7 @@ function shipping(){
     <h2>Everything here is digital</h2><p>The Build Real Apps with Python book and the AI Job Search book are digital downloads. The same is true for books sold on dimaagdada.com and paisasamjhoraj.com. Nothing is posted to you, so there is no shipping charge and no waiting for a parcel.</p>
     <h2>How you get it</h2><ul>
       <li>Right after payment, the download page opens and a receipt with the download link is emailed to you.</li>
-      <li>The book comes as PDF + EPUB in English.</li>
+      <li>The book comes as a PDF in English.</li>
       <li>If nothing arrives within 1 hour, check your spam folder, then <a href="#contact">write to us</a> and we will send it again.</li></ul>
     <h2>Workshops and the Live Cohort</h2><p>Workshops are delivered live, online or at your venue, on the dates agreed in writing. The Live Cohort dates will be published on its page.</p>
     <h2>Books on Amazon</h2><p>Books recommended on this site are sold and shipped by Amazon India, under Amazon's own delivery terms, not by us.</p>
@@ -1681,14 +1679,14 @@ function moreFromRaj(){
       <p>Learn live with Raj in a small online batch. Join the waitlist below.</p><div class="row"><span class="btn">Join the waitlist ↓</span></div></a></div>`;
 }
 function shop(){
-  if (window.RDBOOKS) return RDBOOKS.shop({ BOOK, AIJOB }) + moreFromRaj() + cohortBox() + `<p class="disc" style="margin-top:18px">Payments for the books are handled by Gumroad. If affiliate links are ever added here, they will always be clearly marked.</p>` + books();
+  if (window.RDBOOKS) return RDBOOKS.shop({ BOOK, AIJOB }) + moreFromRaj() + cohortBox() + `<p class="disc" style="margin-top:18px">Payments for the books are handled by Dodo Payments. If affiliate links are ever added here, they will always be clearly marked.</p>` + books();
   const now = BOOK.launchOn ? `<s>₹${BOOK.price}</s>₹${BOOK.launch}` : `₹${BOOK.price}`;
   return `<div class="page-head"><div><div class="eyebrow">Shop</div><h1>Learn more, <em>support the channel.</em></h1>
     <p class="lead">Everything here is made by Raj. Every purchase helps keep the lessons on this site free.</p></div></div>
   <div class="shop">
     <a class="item" href="#book"><div class="art">${bookDuo("duo3", false)}</div>
       <div class="row"><span class="tag">E-book</span><span class="tag">English + Hinglish</span></div><h3>${BOOK.title}: ${BOOK.sub}</h3>
-      <p>30 illustrated chapters, 120+ examples, mistakes, practice and answers. PDF + EPUB.</p>
+      <p>30 illustrated chapters, 120+ examples, mistakes, practice and answers. PDF.</p>
       <div class="row"><span class="price">${now}</span><span class="btn">Free preview →</span></div></a>
     <a class="item" href="https://www.dimaagdada.com/reasoning-puzzles/" target="_blank" rel="noopener"><div class="art"><img src="media/puzzles-cover-en.jpg" alt="Reasoning Samjho book cover: Dimaag Dada at a green chalkboard" width="420" height="596" loading="lazy"></div>
       <div class="row"><span class="tag">E-book</span><span class="tag">On dimaagdada.com</span></div><h3>Reasoning Samjho: Puzzle se Selection tak</h3>
@@ -1708,7 +1706,7 @@ function shop(){
       <p>Learn live with Raj in a small online batch. Join the waitlist below.</p><div class="row"><span class="btn">Join the waitlist ↓</span></div></a>
   </div>
   ${cohortBox()}
-  <p class="disc" style="margin-top:18px">Payments for the books are handled by Gumroad. If affiliate links are ever added here, they will always be clearly marked.</p>${books()}`;
+  <p class="disc" style="margin-top:18px">Payments for the books are handled by Dodo Payments. If affiliate links are ever added here, they will always be clearly marked.</p>${books()}`;
 }
 function workshops(){
   return `<div class="page-head"><div><div class="eyebrow">Workshops</div><h1>AI workshops for <em>colleges and companies</em></h1>

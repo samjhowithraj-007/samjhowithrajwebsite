@@ -7,7 +7,7 @@
   var PRODUCTS = window.CART_PRODUCTS = window.CART_PRODUCTS || [
     { id: "resume-pack", title: "Naukri Saathi resume pack (3 tailored resumes + cover letters)", price: 49, cover: "/img/botu-192.png" },
     { id: "book", title: "AI Job Search book (English) + 1 resume build", price: 149, cover: "/media/books/aijob-cover.webp?v=2" },
-    { id: "python-chai", title: "Build Real Apps with Python (PDF + EPUB, English)", price: 499, cover: "/media/books/python-with-chai-cover-a4.webp?v=3", ext: "https://samjhowithraj.gumroad.com/l/python-with-chai-en" },   // sold on Gumroad until it has a Dodo product
+    { id: "python-chai", title: "Build Real Apps with Python (PDF, English)", price: 499, cover: "/media/books/python-with-chai-cover-a4.webp?v=3" },   // Dodo product (was Gumroad until 9 Dec 2026); the Worker CART map needs "python-chai"
     { id: "bundle", title: "Job-Ready bundle: AI Job Search book + 5 resume builds", price: 249, cover: "/media/books/aijob-cover.webp?v=2" },
     { id: "bwa-vol1", title: "Build with AI, Vol 1: Build It (PDF, English)", price: 599, cover: "/media/books/bwa-vol1-cover.webp" },
     { id: "bwa-vol2", title: "Build with AI, Vol 2: Secure, Ship, Get Hired (PDF, English)", price: 299, cover: "/media/books/bwa-vol2-cover.webp" },

@@ -39,10 +39,10 @@ function card(c){
 }
 
 function cards(B, A){
-  const pyBuy = B.buy.en || "";
+  const pyBuy = "#shop";
   return [
     { cats:["tech"], cartId:"python-chai", title:"Build Real Apps with Python", pill:"English", cover:MEDIA + "python-with-chai-cover-a4.webp?v=3", w:560, h:792, alt:"Build Real Apps with Python book cover", mascot:"img/botu-192.png",
-      meta:"30 chapters · 300+ pages · PDF + EPUB · for beginners", price:B.price, priceNote:"", href:"#p/python-with-chai", buy:pyBuy, buyLabel:"Buy " + rs(B.price), preview:"#book", previewLabel:"Free preview →" },
+      meta:"30 chapters · 247 pages · PDF · for beginners", price:B.price, priceNote:"", href:"#p/python-with-chai", buy:pyBuy, buyLabel:"Buy now · " + rs(B.price), preview:"#book", previewLabel:"Free preview →" },
     { cats:["tech"], title:"Python Libraries Made Easy", pill:"English", badge:PYLIBS_LIVE ? "New" : "Coming soon", cover:MEDIA + "pylibs-cover.webp?v=2", w:560, h:792, alt:"Python Libraries Made Easy, book cover", mascot:"img/botu-192.png",
       meta:"19 libraries, one per chapter · 64 pages · free sample of 11 pages", href:"#p/python-libraries", price:299, priceNote:"+ tax", preview:"notes/python-libraries-made-easy-sample.pdf", previewExt:1, previewLabel:"Sample PDF →",
       ...(PYLIBS_LIVE ? { cartId:"python-libraries", buy:"#shop", buyLabel:"Buy now · " + rs(299) } : {}) },
@@ -111,7 +111,7 @@ function shop(x){
   <section id="bk-lib" aria-labelledby="bk-l"><div class="bk-libhead"><div><div class="bk-eyebrow">Our books</div><h2 id="bk-l">Every book, one shelf.</h2></div>
     <div class="bk-tabs" role="tablist" aria-label="What do you want to do?">${[["all","All books"],["tech","Learn coding"],["jobs","Get a job"],["kids","Kids"]].map((t, i) => `<button class="bk-tab" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}"><svg class="tab3d" viewBox="0 0 56 56" width="24" height="24" aria-hidden="true"><use href="#i3-${{ all:"all", tech:"code", jobs:"job", kids:"kids" }[t[0]]}"/></svg>${t[1]}</button>`).join("")}</div></div>
     <div class="bk-grid" id="bk-grid">${cards(B, A)}</div>
-    <p class="bk-note" style="margin-top:12px">Prices are in rupees. AI Job Search prices show ₹ + tax (GST is added at checkout). Build Real Apps with Python is sold through Gumroad, which shows the final amount at checkout. AI Job Search helps you prepare and does not promise a job. Money books are on <a href="https://www.paisasamjhoraj.com/#books">our Paisa site</a>, and exam books are on <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
+    <p class="bk-note" style="margin-top:12px">Prices are in rupees. Book prices show ₹ + tax (GST is added at checkout). AI Job Search helps you prepare and does not promise a job. Money books are on <a href="https://www.paisasamjhoraj.com/#books">our Paisa site</a>, and exam books are on <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
   <section class="cmb" aria-labelledby="bk-b"><div class="cmb-head"><div><div class="bk-eyebrow">Combo deals</div><h2 id="bk-b">Books that work together</h2></div><a class="bk-link" href="#bk-lib" data-bk-go="bk-lib">See all books &rarr;</a></div>
     <div class="cmb-grid">${combos(x)}</div>
     <p class="bk-note">Set prices are decided by Raj. Where a price is not shown yet, the set is not on sale. The "bought separately" total is just the sum of the single prices.</p></section>
@@ -123,9 +123,9 @@ function shop(x){
   <section aria-labelledby="bk-w"><h2 id="bk-w">Why our books</h2>
     <ul class="bk-ticks" style="margin-top:12px"><li>Simple English, chai-shop examples</li><li>Code examples are really run, not just typed</li><li>A free preview for every book before you pay</li><li>Written by Raj, a technology architect with 20 years of experience</li></ul></section>
   <section class="bk-faq" aria-labelledby="bk-f"><h2 id="bk-f" style="margin-bottom:12px">Questions</h2>
-    <details><summary>What do I get after paying?</summary><p>An instant digital download. Build Real Apps with Python comes as PDF + EPUB; AI Job Search comes as a PDF. These are ebooks: nothing is printed or shipped.</p></details>
+    <details><summary>What do I get after paying?</summary><p>An instant digital download. Build Real Apps with Python and AI Job Search come as PDFs. These are ebooks: nothing is printed or shipped.</p></details>
     <details><summary>Will AI Job Search get me a job?</summary><p>No book can promise that. It gives you tested prompts to prepare a better resume, interview answers and study plan.</p></details>
-    <details><summary>Where do I pay?</summary><p>AI Job Search checks out through our cart (secure payment by Dodo Payments; GST is added) and needs a free login. Build Real Apps with Python opens a secure checkout on Gumroad. Money books are sold on the Paisa site and Reasoning Samjho on the Dimaag Dada site.</p></details>
+    <details><summary>Where do I pay?</summary><p>Our books check out through our cart (secure payment by Dodo Payments; GST is added) and need a free login. Money books are sold on the Paisa site and Reasoning Samjho on the Dimaag Dada site.</p></details>
     <details><summary>Something wrong with my copy?</summary><p>Email <a href="mailto:samjhowithraj@gmail.com">samjhowithraj@gmail.com</a> with your order number. See also the <a href="#refund">refund page</a>.</p></details></section>
   </div>`;
 }
@@ -170,11 +170,11 @@ function productData(x){
       desc:"50 copy-paste AI prompts that help you prepare for a job and study smarter. Every prompt comes with a real AI reply and a one-line tip on why it works.",
       more:"Resume and LinkedIn prompts, interview practice, the salary question and a 7-day study plan. You change the [brackets] and paste into any AI chat tool. It helps you prepare and does not promise a job.",
       pills:["50 prompts with real replies", "Instant PDF, 60 pages (A4)", "Free sample pages", "1 free Naukri Saathi resume build"], more_href:"#ai-job-search", more_label:"Full details and free sample →" },
-    "python-with-chai": { title:"Build Real Apps with Python: From zero to your own Tea Shop app, one chapter at a time", eyebrow:"E-book · by Raj", pill:"English", cartId:"python-chai", price:B.price, buy:B.buy.en,
+    "python-with-chai": { title:"Build Real Apps with Python: From zero to your own Tea Shop app, one chapter at a time", eyebrow:"E-book · by Raj", pill:"English", cartId:"python-chai", price:B.price, buy:"#shop",
       gallery:[[MEDIA + "python-with-chai-cover-a4.webp?v=3", "Build Real Apps with Python book cover"], [MEDIA + "python-ch1-p2.webp", "Chapter 1 preview page"], [MEDIA + "python-ch3-p2.webp", "Chapter 3 preview page"]],
-      desc:"30 illustrated chapters and 300+ pages that take you from print() to decorators and a real project, with chai-shop examples.",
-      more:"120+ examples where every output was really run, common mistakes with real error messages, practice with answers, cheat sheets and an index. PDF + EPUB in every purchase.",
-      pills:["30 chapters, 300+ pages", "Every output really run", "Free chapter previews", "PDF + EPUB"], more_href:"#book", more_label:"Free preview and details →", sold:"Sold on Gumroad" },
+      desc:"30 illustrated chapters and 247 A4 pages that take you from print() to decorators and a real project, with chai-shop examples.",
+      more:"120+ examples where every output was really run, common mistakes with real error messages, practice with answers, cheat sheets and an index. A PDF e-book in every purchase.",
+      pills:["30 chapters, 247 pages", "Every output really run", "Free chapter previews", "PDF e-book"], more_href:"#book", more_label:"Free preview and details →" },
     "python-libraries": { title:"Python Libraries Made Easy", eyebrow:"E-book · by Raj", pill:"English", badge:PYLIBS_LIVE ? "New" : "Coming soon", ...(PYLIBS_LIVE ? { cartId:"python-libraries", buy:"#shop" } : { soon:1 }), price:299,
       gallery:[[MEDIA + "pylibs-cover.webp?v=2", "Python Libraries Made Easy book cover"], [MEDIA + "pylibs-numpy.webp", "NumPy sample page"], [MEDIA + "pylibs-pandas.webp", "pandas sample page"], [MEDIA + "pylibs-flask.webp", "Flask sample page"]],
       desc:"19 popular Python libraries explained step by step, with examples you can run.", more:"", pills:["19 libraries", "Runnable examples", "English edition"], more_href:"notes/python-libraries-made-easy-sample.pdf", more_label:"Free sample (PDF) →" },
@@ -206,11 +206,11 @@ function productExtra(x){
       why:[["Chai-shop examples","One small shop, from print() to a full project, so every idea sticks."],["Every output really run","The code outputs shown in the book were produced by running the code."],["Mistakes with real errors","Common mistakes shown with the real error message and the fix."],["Practice with answers","Exercises at the end of chapters, with answers and cheat sheets."]],
       who:["Complete beginners","School and college students","Working people moving into tech","Anyone preparing for Python interviews","Parents and teachers looking for a clear Python book"],
       learn:["Variables, strings, numbers and input()","Decisions and loops","Lists, tuples, sets and dictionaries","Functions, errors and debugging","Files, CSV and JSON","Modules and the standard library","Classes and objects","A real project, then decorators and performance"],
-      details:[["Title","Build Real Apps with Python: From zero to your own Tea Shop app, one chapter at a time"],["Language","English"],["Format","PDF + EPUB"],["Pages","300+"],["Chapters","30"],["Sold on","Gumroad"]],
+      details:[["Title","Build Real Apps with Python: From zero to your own Tea Shop app, one chapter at a time"],["Language","English"],["Format","PDF e-book"],["Pages","247 (A4)"],["Chapters","30"],["Checkout","Dodo Payments, + tax"]],
       chapters:(B.chapters || []).map(c => [c[0], c[2]]),
-      stats:[["30","chapters"],["300+","pages"],["120+","examples"]],
+      stats:[["30","chapters"],["247","pages"],["120+","examples"]],
       pages:[[MEDIA + "python-with-chai-cover-a4.webp?v=3","Cover","Build Real Apps with Python, English edition"],[MEDIA + "python-ch1-p2.webp","Chapter 1","Hello, Python!"],[MEDIA + "python-ch3-p2.webp","Chapter 3","Strings: playing with text"]],
-      faq:[["What format is the book?","PDF + EPUB, both included in every purchase. The PDF reads well on a phone, tablet or laptop; the EPUB is for Kindle, Kobo and phone readers."],["Do I need to know programming?","No. It starts from print() and builds up."],["Can I read a free preview first?","Yes. Every preview chapter shows the title page, a chapter and the practice section."],["Where do I pay?","Checkout is on Gumroad, which shows the final amount."]]
+      faq:[["What format is the book?","A PDF e-book included in every purchase. It reads well on a phone, tablet or laptop and prints nicely"],["Do I need to know programming?","No. It starts from print() and builds up."],["Can I read a free preview first?","Yes. Every preview chapter shows the title page, a chapter and the practice section."],["Where do I pay?","Checkout is through our cart: secure payment by Dodo Payments, GST added, and a free login. Your PDF download appears in My Products."]]
     },
     "python-libraries": {
       why:[["Every example was really run","The output in the book is what the code printed."],["Same steps every chapter","What it is, when to use it, install, example and a mini project."],["Two common mistakes per chapter","Each one shown with the real error message."],["Four practice questions per chapter","With answers at the end."]],
@@ -330,7 +330,7 @@ function productPage(x, slug){
   if (!d) return `<div class="bk"><p><a class="bk-link" href="#shop">← All books</a></p><h1>Book not found</h1></div>`;
   const imgs = d.gallery.map((g, i) => `<img src="${g[0]}" alt="${esc(g[1])}" ${i ? 'loading="lazy"' : ""} decoding="async">`).join("");
   const nav = d.gallery.length > 1 ? `<button type="button" class="pp-arrow l" data-pp-nav="-1" aria-label="Previous picture">‹</button><button type="button" class="pp-arrow r" data-pp-nav="1" aria-label="Next picture">›</button>` : "";
-  const price = d.soon ? `<div class="pp-price"><b>${rs(d.price)}</b><span>+ tax · coming soon</span></div>` : `<div class="pp-price"><b>${rs(d.price)}</b><span>${d.cartId && d.cartId !== "python-chai" ? "+ tax" : ""}</span></div>`;
+  const price = d.soon ? `<div class="pp-price"><b>${rs(d.price)}</b><span>+ tax · coming soon</span></div>` : `<div class="pp-price"><b>${rs(d.price)}</b><span>${d.cartId ? "+ tax" : ""}</span></div>`;
   const extA = d.more_href && !d.more_href.startsWith("#") ? ' target="_blank" rel="noopener"' : "";
   const cta = d.soon ? `<a class="bk-btn" href="${d.more_href || "#shop"}"${extA}>${d.more_href ? esc(d.more_label) : "See all books"}</a>`
     : d.cartId ? `<button type="button" class="bk-btn pri flash" data-bk-cart="${d.cartId}">Add to cart</button><button type="button" class="bk-btn buy flash" data-pp-buy="${d.cartId}">Buy now</button>`
