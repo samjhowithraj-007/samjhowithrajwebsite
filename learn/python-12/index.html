@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Files: read the bill back | Python with Chai lesson 12 | Tech Samjho Raj</title>
+<title>Files: read the bill back | Build Real Apps with Python (free course) lesson 12 | Tech Samjho Raj</title>
 <meta name="description" content="open(&quot;bill.txt&quot;, &quot;r&quot;) opens a file for reading, and read() gives you all its text. &quot;w&quot; wipes the file and writes it fresh; &quot;a&quot; (append) keeps what is…">
 <link rel="canonical" href="https://www.techsamjhoraj.com/learn/python-12/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tech Samjho Raj">
-<meta property="og:title" content="Files: read the bill back | Python with Chai lesson 12 | Tech Samjho Raj">
+<meta property="og:title" content="Files: read the bill back | Build Real Apps with Python (free course) lesson 12 | Tech Samjho Raj">
 <meta property="og:description" content="open(&quot;bill.txt&quot;, &quot;r&quot;) opens a file for reading, and read() gives you all its text. &quot;w&quot; wipes the file and writes it fresh; &quot;a&quot; (append) keeps what is…">
 <meta property="og:url" content="https://www.techsamjhoraj.com/learn/python-12/">
 <meta property="og:image" content="https://www.techsamjhoraj.com/img/og-card.jpg">
@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050b17">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://www.techsamjhoraj.com/learn/python-12/#lesson","name":"Files: read the bill back","description":"open(\"bill.txt\", \"r\") opens a file for reading, and read() gives you all its text. \"w\" wipes the file and writes it fresh; \"a\" (append) keeps what is…","url":"https://www.techsamjhoraj.com/learn/python-12/","learningResourceType":"lesson","educationalLevel":"Beginner","inLanguage":"en","publisher":{"@id":"https://www.techsamjhoraj.com/#org"},"author":{"@type":"Person","name":"Raj"},"isPartOf":{"@type":"Course","name":"Python with Chai","url":"https://www.techsamjhoraj.com/python/","provider":{"@id":"https://www.techsamjhoraj.com/#org"}}},{"@type":"Organization","@id":"https://www.techsamjhoraj.com/#org","name":"Tech Samjho Raj","url":"https://www.techsamjhoraj.com/"},{"@type":"VideoObject","name":"Files: read the bill back (Python with Chai, lesson 12)","description":"open(\"bill.txt\", \"r\") opens a file for reading, and read() gives you all its text.","thumbnailUrl":"https://www.techsamjhoraj.com/media/python-12.jpg","uploadDate":"2026-10-18T15:02:52+02:00","contentUrl":"https://www.techsamjhoraj.com/media/python-12.mp4","inLanguage":"hi-Latn"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.techsamjhoraj.com/"},{"@type":"ListItem","position":2,"name":"Python with Chai","item":"https://www.techsamjhoraj.com/python/"},{"@type":"ListItem","position":3,"name":"Files: read the bill back","item":"https://www.techsamjhoraj.com/learn/python-12/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://www.techsamjhoraj.com/learn/python-12/#lesson","name":"Files: read the bill back","description":"open(\"bill.txt\", \"r\") opens a file for reading, and read() gives you all its text. \"w\" wipes the file and writes it fresh; \"a\" (append) keeps what is…","url":"https://www.techsamjhoraj.com/learn/python-12/","learningResourceType":"lesson","educationalLevel":"Beginner","inLanguage":"en","publisher":{"@id":"https://www.techsamjhoraj.com/#org"},"author":{"@type":"Person","name":"Raj"},"isPartOf":{"@type":"Course","name":"Build Real Apps with Python (free video course)","url":"https://www.techsamjhoraj.com/python/","provider":{"@id":"https://www.techsamjhoraj.com/#org"}}},{"@type":"Organization","@id":"https://www.techsamjhoraj.com/#org","name":"Tech Samjho Raj","url":"https://www.techsamjhoraj.com/"},{"@type":"VideoObject","name":"Files: read the bill back (Build Real Apps with Python free course, lesson 12)","description":"open(\"bill.txt\", \"r\") opens a file for reading, and read() gives you all its text.","thumbnailUrl":"https://www.techsamjhoraj.com/media/python-12.jpg","uploadDate":"2026-10-18T15:02:52+02:00","contentUrl":"https://www.techsamjhoraj.com/media/python-12.mp4","inLanguage":"hi-Latn"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.techsamjhoraj.com/"},{"@type":"ListItem","position":2,"name":"Build Real Apps with Python (free course)","item":"https://www.techsamjhoraj.com/python/"},{"@type":"ListItem","position":3,"name":"Files: read the bill back","item":"https://www.techsamjhoraj.com/learn/python-12/"}]}</script>
 <style>:root{--bg:#050b17;--card:#0a1628;--fg:#f4f8ff;--mut:#9fb4c8;--line:#1c6f86;--gold:#25e0e6;--cy:#25e0e6;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(37,224,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,224,230,.05) 1px,transparent 1px);background-size:46px 46px;color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--cy)}header,main,footer{max-width:920px;margin:0 auto;padding:0 18px}
@@ -38,9 +38,9 @@ img{max-width:100%;height:auto;border-radius:14px}</style>
 <header><a class="logo" href="/"><span>Tech</span> Samjho Raj</a>
 <nav aria-label="Site"><a href="/python/">Python</a><a href="/chatbot/">Chatbot</a><a href="/agentic-ai/">AI agents</a><a href="/python-book/">Book</a><a href="https://www.dimaagdada.com/#play">Dada World</a><a href="/hinglish/">Hinglish</a><a href="/hi/">हिंदी</a></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › <a href="/python/">Python with Chai</a> › Lesson 12</p>
+<p class="crumb"><a href="/">Home</a> › <a href="/python/">Build Real Apps with Python (free course)</a> › Lesson 12</p>
 <h1>Files: read the bill back</h1>
-<p class="lead">Python with Chai, lesson 12 of 20. A short Hinglish video, simple English notes and code you can run, free.</p>
+<p class="lead">Build Real Apps with Python (free video course), lesson 12 of 20. A short Hinglish video, simple English notes and code you can run, free.</p>
 <p><a class="cta" href="/#python-12">Open the interactive lesson with Run button</a></p>
 <h2>The idea</h2>
 <p><code>open("bill.txt", "r")</code> opens a file for <b>reading</b>, and <code>read()</code> gives you all its text.</p>
@@ -60,7 +60,7 @@ with open(&quot;bill.txt&quot;, &quot;a&quot;) as f:
 <h2>Remember</h2>
 <p>r = read, w = write fresh, a = add to the end.</p>
 <p>← <a href="/learn/python-11/">Files: save the bill</a> · <a href="/learn/python-13/">Modules: the lucky chai</a> →</p>
-<p>All lessons: <a href="/python/">Python with Chai</a></p>
+<p>All lessons: <a href="/python/">Build Real Apps with Python (free course)</a></p>
 </main>
 <footer><p>© 2026 Tech Samjho Raj · Free Python and AI lessons · No tracking, no cookies</p>
 <p><a href="/#terms">Terms</a><a href="/#refund">Refunds</a><a href="/#shipping">Shipping and delivery</a><a href="/#contact">Contact</a><a href="/#privacy">Privacy</a></p>

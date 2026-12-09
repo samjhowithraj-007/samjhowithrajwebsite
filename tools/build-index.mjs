@@ -74,7 +74,8 @@ function page(id, name, url, h) {
 // ---- courses and lessons (from the data, not the rendered page) ----
 for (const c of S.COURSES) {
   const all = c.modules.flatMap(m => m.lessons), live = all.filter(l => !l.locked);
-  add("course", `course-${c.id}`, c.title, `#${live[0].id}`,
+  const ct = c.id === "python" ? c.title + " (free course)" : c.title;   // the free course shares its name with the paid book, so search labels it
+  add("course", `course-${c.id}`, ct, `#${live[0].id}`,
     `${c.title}. ${text(c.blurb)} ${live.length} of ${all.length} lessons available (${c.tag}). ` +
     c.modules.map(m => `${m.title}: ${m.lessons.map(l => l.title).join(", ")}.`).join(" "));
   live.forEach((l, i) => {
@@ -87,7 +88,7 @@ for (const c of S.COURSES) {
       l.code ? "Code:\n" + l.code.trim() : "",
       l.output ? "Output:\n" + l.output.trim() : "",
     ].filter(Boolean).join("\n");
-    add("lesson", l.id, `${c.title} · ${l.title}`, `#${l.id}`, body);
+    add("lesson", l.id, `${ct} · ${l.title}`, `#${l.id}`, body);
   });
   const next = all.filter(l => l.locked);
   if (next.length) add("episode", `upcoming-${c.id}`, `Coming next in ${c.title}`, "#upcoming",
@@ -96,7 +97,7 @@ for (const c of S.COURSES) {
 
 // ---- facts the pages show as buttons or prices, not sentences (kept in sync with the data) ----
 const B = S.BOOK, rs = n => `₹${n}`;
-add("book", "book-buy", "Python with Chai (book): price and how to buy", "#book",
+add("book", "book-buy", "Build Real Apps with Python (book): price and how to buy", "#book",
   `The book ${B.title}: ${B.sub}, by ${B.author}. Price: ${rs(B.price)} per edition, ${rs(B.bundle)} for both editions (English + Hinglish). ` +
   (B.launchOn ? `Launch offer until ${B.launchEndsLabel}: ${rs(B.launch)} per edition, ${rs(B.bundleLaunch)} for both; the launch discount is applied automatically by the buy buttons. ` : "") +
   `Buy it on the Book page: the buy buttons open Gumroad; you get the PDF + EPUB download right after payment. Free preview chapters (English and Hinglish PDFs) are on the same page.`);
@@ -118,7 +119,7 @@ add("page", "ask-raj", "About Ask Botu (this helper)", "#chatbot-1",
 // ---- pages ----
 page("classroom", "Classroom", "#classroom", S.classroom());
 page("books", "Recommended books", "#books", S.books());
-page("book", "Python with Chai (book)", "#book", S.bookPage());
+page("book", "Build Real Apps with Python (book)", "#book", S.bookPage());
 page("playground", "Python Playground", "#playground", S.playground());
 page("shop", "Shop", "#shop", S.shop());
 page("workshops", "Workshops", "#workshops", S.workshops());

@@ -40,7 +40,7 @@ const gitDate = rel => { try { const d = execSync(`git log -1 --format=%cs -- "$
 const gitAdded = rel => { try { const d = execSync(`git log --diff-filter=A --format=%aI -- "${rel}"`, { cwd: ROOT }).toString().trim().split("\n").pop(); return d || null; } catch { return null; } };
 const url = p => SITE + p;
 
-const SHORT = { python: "Python with Chai", chatbot: "Chai Chatbot", agentic: "Agentic AI with Bunty" };
+const SHORT = { python: "Build Real Apps with Python (free course)", chatbot: "Chai Chatbot", agentic: "Agentic AI with Bunty" };
 const COURSE_URL = { python: "/python/", chatbot: "/chatbot/", agentic: "/agentic-ai/" };
 const courses = COURSES.map(c => ({ ...c, lessons: live(c), url: COURSE_URL[c.id] || `/${c.id}/` }));
 const lessonUrl = id => `/learn/${id}/`;
@@ -285,10 +285,10 @@ ${all.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod>
 `);
 // ---- plain HTML for the home page: one real h1, a short intro and the lesson list, inside <main> (the app replaces it when its script runs) ----
 {
-  const intro = "Learn Python and AI in Hinglish, free. Tech Samjho Raj has short videos in Hinglish, simple English notes and code you can run right in your browser, with no sign-up and nothing to install. Start with Python with Chai (" + courses[0].lessons.length + " lessons), then build your own chatbot step by step, and finally learn what agentic AI is with Bunty the AI intern. Raj is a technology architect with 20 years of experience, and every lesson uses easy chai-shop examples. Prefer a book? Python with Chai comes in English and Hinglish editions with free chapter previews. Kids and exam students can play free reasoning puzzles in Dada World.";
+  const intro = "Learn Python and AI in Hinglish, free. Tech Samjho Raj has short videos in Hinglish, simple English notes and code you can run right in your browser, with no sign-up and nothing to install. Start with the free course Build Real Apps with Python (" + courses[0].lessons.length + " lessons), then build your own chatbot step by step, and finally learn what agentic AI is with Bunty the AI intern. Raj is a technology architect with 20 years of experience, and every lesson uses easy chai-shop examples. Prefer a book? Build Real Apps with Python comes in English and Hinglish editions with free chapter previews. Kids and exam students can play free reasoning puzzles in Dada World.";
   const blk = `<!--seo-home-start--><div class="seo-home"><h1>Learn Python and AI in Hinglish, free</h1><p>${intro}</p>` +
     courses.map(c => `<h2><a href="${c.url}">${esc(c.title)}</a></h2><ul>${c.lessons.map(l => `<li><a href="${lessonUrl(l.id)}">${esc(l.title)}</a></li>`).join("")}</ul>`).join("") +
-    `<p><a href="/python-book/">Python with Chai book</a> · <a href="https://www.dimaagdada.com/reasoning-puzzles/">Reasoning Samjho</a> · <a href="https://www.dimaagdada.com/#play">Dada World</a> · <a href="/hinglish/">Hinglish</a> · <a href="/hi/">हिंदी</a></p></div><!--seo-home-end-->`;
+    `<p><a href="/python-book/">Build Real Apps with Python book</a> · <a href="https://www.dimaagdada.com/reasoning-puzzles/">Reasoning Samjho</a> · <a href="https://www.dimaagdada.com/#play">Dada World</a> · <a href="/hinglish/">Hinglish</a> · <a href="/hi/">हिंदी</a></p></div><!--seo-home-end-->`;
   const f = path.join(ROOT, "index.html"); let h = fs.readFileSync(f, "utf8");
   const a = h.indexOf("<!--seo-home-start-->"), b = h.indexOf("<!--seo-home-end-->");
   if (a < 0 || b < 0) throw new Error("index.html has no seo-home markers");

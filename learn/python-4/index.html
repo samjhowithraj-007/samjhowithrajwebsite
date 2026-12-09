@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lists: all the flavours in one place | Python with Chai lesson 4</title>
+<title>Lists: all the flavours in one place | Build Real Apps with Python (free course) lesson 4</title>
 <meta name="description" content="A list is a box that holds many items together, written inside [ ]. Counting starts at 0, so the first item is flavours[0]. append() adds a new item, and…">
 <link rel="canonical" href="https://www.techsamjhoraj.com/learn/python-4/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tech Samjho Raj">
-<meta property="og:title" content="Lists: all the flavours in one place | Python with Chai lesson 4">
+<meta property="og:title" content="Lists: all the flavours in one place | Build Real Apps with Python (free course) lesson 4">
 <meta property="og:description" content="A list is a box that holds many items together, written inside [ ]. Counting starts at 0, so the first item is flavours[0]. append() adds a new item, and…">
 <meta property="og:url" content="https://www.techsamjhoraj.com/learn/python-4/">
 <meta property="og:image" content="https://www.techsamjhoraj.com/img/og-card.jpg">
@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050b17">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://www.techsamjhoraj.com/learn/python-4/#lesson","name":"Lists: all the flavours in one place","description":"A list is a box that holds many items together, written inside [ ]. Counting starts at 0, so the first item is flavours[0]. append() adds a new item, and…","url":"https://www.techsamjhoraj.com/learn/python-4/","learningResourceType":"lesson","educationalLevel":"Beginner","inLanguage":"en","publisher":{"@id":"https://www.techsamjhoraj.com/#org"},"author":{"@type":"Person","name":"Raj"},"isPartOf":{"@type":"Course","name":"Python with Chai","url":"https://www.techsamjhoraj.com/python/","provider":{"@id":"https://www.techsamjhoraj.com/#org"}}},{"@type":"Organization","@id":"https://www.techsamjhoraj.com/#org","name":"Tech Samjho Raj","url":"https://www.techsamjhoraj.com/"},{"@type":"VideoObject","name":"Lists: all the flavours in one place (Python with Chai, lesson 4)","description":"A list is a box that holds many items together, written inside [ ].","thumbnailUrl":"https://www.techsamjhoraj.com/media/python-4.jpg","uploadDate":"2026-10-14T18:09:04+02:00","contentUrl":"https://www.techsamjhoraj.com/media/python-4.mp4","inLanguage":"hi-Latn"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.techsamjhoraj.com/"},{"@type":"ListItem","position":2,"name":"Python with Chai","item":"https://www.techsamjhoraj.com/python/"},{"@type":"ListItem","position":3,"name":"Lists: all the flavours in one place","item":"https://www.techsamjhoraj.com/learn/python-4/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://www.techsamjhoraj.com/learn/python-4/#lesson","name":"Lists: all the flavours in one place","description":"A list is a box that holds many items together, written inside [ ]. Counting starts at 0, so the first item is flavours[0]. append() adds a new item, and…","url":"https://www.techsamjhoraj.com/learn/python-4/","learningResourceType":"lesson","educationalLevel":"Beginner","inLanguage":"en","publisher":{"@id":"https://www.techsamjhoraj.com/#org"},"author":{"@type":"Person","name":"Raj"},"isPartOf":{"@type":"Course","name":"Build Real Apps with Python (free video course)","url":"https://www.techsamjhoraj.com/python/","provider":{"@id":"https://www.techsamjhoraj.com/#org"}}},{"@type":"Organization","@id":"https://www.techsamjhoraj.com/#org","name":"Tech Samjho Raj","url":"https://www.techsamjhoraj.com/"},{"@type":"VideoObject","name":"Lists: all the flavours in one place (Build Real Apps with Python free course, lesson 4)","description":"A list is a box that holds many items together, written inside [ ].","thumbnailUrl":"https://www.techsamjhoraj.com/media/python-4.jpg","uploadDate":"2026-10-14T18:09:04+02:00","contentUrl":"https://www.techsamjhoraj.com/media/python-4.mp4","inLanguage":"hi-Latn"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.techsamjhoraj.com/"},{"@type":"ListItem","position":2,"name":"Build Real Apps with Python (free course)","item":"https://www.techsamjhoraj.com/python/"},{"@type":"ListItem","position":3,"name":"Lists: all the flavours in one place","item":"https://www.techsamjhoraj.com/learn/python-4/"}]}</script>
 <style>:root{--bg:#050b17;--card:#0a1628;--fg:#f4f8ff;--mut:#9fb4c8;--line:#1c6f86;--gold:#25e0e6;--cy:#25e0e6;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(37,224,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,224,230,.05) 1px,transparent 1px);background-size:46px 46px;color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--cy)}header,main,footer{max-width:920px;margin:0 auto;padding:0 18px}
@@ -38,9 +38,9 @@ img{max-width:100%;height:auto;border-radius:14px}</style>
 <header><a class="logo" href="/"><span>Tech</span> Samjho Raj</a>
 <nav aria-label="Site"><a href="/python/">Python</a><a href="/chatbot/">Chatbot</a><a href="/agentic-ai/">AI agents</a><a href="/python-book/">Book</a><a href="https://www.dimaagdada.com/#play">Dada World</a><a href="/hinglish/">Hinglish</a><a href="/hi/">हिंदी</a></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › <a href="/python/">Python with Chai</a> › Lesson 4</p>
+<p class="crumb"><a href="/">Home</a> › <a href="/python/">Build Real Apps with Python (free course)</a> › Lesson 4</p>
 <h1>Lists: all the flavours in one place</h1>
-<p class="lead">Python with Chai, lesson 4 of 20. A short Hinglish video, simple English notes and code you can run, free.</p>
+<p class="lead">Build Real Apps with Python (free video course), lesson 4 of 20. A short Hinglish video, simple English notes and code you can run, free.</p>
 <p><a class="cta" href="/#python-4">Open the interactive lesson with Run button</a></p>
 <h2>The idea</h2>
 <p>A <b>list</b> is a box that holds many items together, written inside <code>[ ]</code>.</p>
@@ -62,7 +62,7 @@ Elaichi
 <h2>Remember</h2>
 <p>A list keeps all the flavours in one place.</p>
 <p>← <a href="/learn/python-3/">if-else: how much sugar?</a> · <a href="/learn/python-5/">for loops: try every flavour</a> →</p>
-<p>All lessons: <a href="/python/">Python with Chai</a></p>
+<p>All lessons: <a href="/python/">Build Real Apps with Python (free course)</a></p>
 </main>
 <footer><p>© 2026 Tech Samjho Raj · Free Python and AI lessons · No tracking, no cookies</p>
 <p><a href="/#terms">Terms</a><a href="/#refund">Refunds</a><a href="/#shipping">Shipping and delivery</a><a href="/#contact">Contact</a><a href="/#privacy">Privacy</a></p>
