@@ -1797,7 +1797,7 @@ function render(){
   else if (h === "community") { app.innerHTML = community(); tab = h; }
   else if (h === "about") { app.innerHTML = about(); tab = h; }
   else if ((h === "my-products" || h === "my-books") && window.RDBOOKS) { RDBOOKS.myBooks(app); tab = "shop"; window.scrollTo(0, 0); }
-  else if (/^thanks/.test(h)) { app.innerHTML = thanksPage(); tab = "shop"; document.title = "Thank you · Tech Samjho Raj"; window.scrollTo(0, 0); }
+  else if (/^thanks/.test(h)) { app.innerHTML = thanksPage(); tab = "shop"; document.title = (/status=(succe|paid|complet)/i.test(location.search + location.hash) ? "Payment received" : "Thank you") + " · Tech Samjho Raj"; window.scrollTo(0, 0); }
   else if (h === "privacy") { app.innerHTML = privacy(); tab = h; }
   else if (h === "terms") { app.innerHTML = terms(); tab = h; }
   else if (h === "refund") { app.innerHTML = refund(); tab = h; }
@@ -1808,7 +1808,7 @@ function render(){
   document.body.classList.toggle("rd-home", !!document.querySelector(".rdh"));
   document.querySelectorAll(".tab").forEach(t => t.dataset.tab === tab ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
   fillSocial();
-  document.title = h === "my-products" || h === "my-books" ? "My Products · Tech Samjho Raj" : /^thanks/.test(h) ? "Thank you · Tech Samjho Raj" : /^p\//.test(h) ? ((document.querySelector("main h1") || {}).textContent || "Books").split(":")[0].trim() + " · Tech Samjho Raj" : c ? `${l.title} · Tech Samjho Raj` : tab === "privacy" ? "Privacy · Tech Samjho Raj" : tab === "terms" ? "Terms · Tech Samjho Raj" : tab === "refund" ? "Refunds · Tech Samjho Raj" : tab === "shipping" ? "Shipping and delivery · Tech Samjho Raj" : tab === "contact" ? "Contact · Tech Samjho Raj" : h === "book" ? "Build Real Apps with Python (book) · Tech Samjho Raj" : tab === "playground" ? "Python Playground · Tech Samjho Raj" : h === "shop" ? "Shop · Tech Samjho Raj" : h === "jigsaw" ? "Dimaag Dada's Mystery House jigsaw · Tech Samjho Raj" : h === "puzzles" ? "Dimaag Dada · Reasoning Samjho · Tech Samjho Raj" : tab === "workshops" ? "AI workshops for colleges and companies · Tech Samjho Raj" : "Learn Python and AI: Free Video Lessons and Books | Tech Samjho Raj";
+  document.title = h === "my-products" || h === "my-books" ? "My Products · Tech Samjho Raj" : /^thanks/.test(h) ? (/status=(succe|paid|complet)/i.test(location.search + location.hash) ? "Payment received" : "Thank you") + " · Tech Samjho Raj" : /^p\//.test(h) ? ((document.querySelector("main h1") || {}).textContent || "Books").split(":")[0].trim() + " · Tech Samjho Raj" : c ? `${l.title} · Tech Samjho Raj` : tab === "privacy" ? "Privacy · Tech Samjho Raj" : tab === "terms" ? "Terms · Tech Samjho Raj" : tab === "refund" ? "Refunds · Tech Samjho Raj" : tab === "shipping" ? "Shipping and delivery · Tech Samjho Raj" : tab === "contact" ? "Contact · Tech Samjho Raj" : h === "book" ? "Build Real Apps with Python (book) · Tech Samjho Raj" : tab === "playground" ? "Python Playground · Tech Samjho Raj" : h === "shop" ? "Shop · Tech Samjho Raj" : h === "jigsaw" ? "Dimaag Dada's Mystery House jigsaw · Tech Samjho Raj" : h === "puzzles" ? "Dimaag Dada · Reasoning Samjho · Tech Samjho Raj" : tab === "workshops" ? "AI workshops for colleges and companies · Tech Samjho Raj" : "Learn Python and AI: Free Video Lessons and Books | Tech Samjho Raj";
 }
 
 app.addEventListener("click", e => {
